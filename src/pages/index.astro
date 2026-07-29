@@ -1,4 +1,39 @@
 ---
-import LegacyPage from '../components/LegacyPage.astro';
+import XylophoneHome from '../components/XylophoneHome.astro';
+import { homeContent } from '../i18n/home-content';
+import LocalizedLayout from '../layouts/LocalizedLayout.astro';
+
+const content = homeContent.es;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: content.schema.name,
+    url: new URL(content.path, Astro.site),
+    applicationCategory: 'MusicApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'es',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: content.schema.currency },
+    description: content.schema.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: content.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/<[^>]+>/g, '') },
+    })),
+  },
+];
 ---
-<LegacyPage sourcePath="index.html" affiliatePlacement="homepage" />
+
+<LocalizedLayout
+  locale="es"
+  {...content.seo}
+  schema={schema}
+  canonicalPath="/"
+  alternatePaths={{ es: '/', en: '/en/' }}
+>
+  <XylophoneHome locale="es" />
+</LocalizedLayout>

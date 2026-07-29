@@ -1,4 +1,59 @@
 ---
-import LegacyPage from '../../components/LegacyPage.astro';
+import LocalizedLayout from '../../layouts/LocalizedLayout.astro';
+import '../../styles/seo-pages.css';
+
+const path = '/aviso-afiliados/';
 ---
-<LegacyPage sourcePath="aviso-afiliados/index.html" />
+
+<LocalizedLayout
+  locale="es"
+  title="Aviso de afiliados — Xilófono Online"
+  description="Información sobre los enlaces de afiliado y la independencia editorial de Xilófono Online."
+  ogTitle="Aviso de afiliados — Xilófono Online"
+  ogDescription="Cómo funcionan los enlaces de afiliado de Xilófono Online."
+  ogLocale="es_ES"
+  canonicalPath={path}
+  ogType="article"
+  schema={[]}
+>
+  <header class="top wrap">
+    <span class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="brand"><a href="/">Xilófono Online</a></span>
+    <a class="back" href="/">Inicio</a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Aviso de afiliados</h1>
+      <p>Explicamos de forma clara cómo funcionan los enlaces de afiliado de Xilófono Online.</p>
+    </div>
+
+    <section>
+      <h2>Qué son los enlaces de afiliado</h2>
+      <p>Algunas recomendaciones pueden incluir enlaces de afiliado. Si compras a través de uno de esos enlaces, Xilófono Online puede recibir una comisión sin coste adicional para ti.</p>
+      <p><strong>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</strong></p>
+    </section>
+
+    <section>
+      <h2>Cómo elegimos las recomendaciones</h2>
+      <p>Las recomendaciones se basan en la información disponible sobre el rango de notas, la facilidad de uso y la compatibilidad con las canciones del sitio. No se ordenan únicamente por comisión.</p>
+      <p>No afirmamos haber probado un instrumento personalmente salvo que se indique de forma expresa.</p>
+    </section>
+
+    <section>
+      <h2>Precios, disponibilidad e información del producto</h2>
+      <p>Los precios y la disponibilidad pueden cambiar. Consulta siempre la página del comercio y la información del fabricante antes de comprar.</p>
+    </section>
+
+    <section>
+      <h2>Contacto</h2>
+      <p>Si detectas información incorrecta o un enlace que no funciona, puedes contactar con nosotros a través del formulario de comentarios disponible en el sitio.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/">Xilófono Online</a> · Un instrumento virtual gratuito para jugar y aprender música.
+    </div>
+  </footer>
+</LocalizedLayout>

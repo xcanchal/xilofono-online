@@ -1,16 +1,9 @@
 import { writeFile } from 'node:fs/promises';
 
+import { standardLocalizedRoutes } from '../localized-routes.js';
+
 const site = 'https://xilofono-online.com';
-const standardRoutes = [
-  '/',
-  '/canciones-faciles-para-xilofono/',
-  '/estrellita-xilofono/',
-  '/cumpleanos-feliz-xilofono/',
-  '/himno-alegria-xilofono/',
-  '/los-pollitos-dicen-xilofono/',
-  '/xilofono-virtual-para-ninos/',
-  '/xilofono-online-con-notas/'
-];
+const standardRoutes = standardLocalizedRoutes;
 const affiliateRoutes = [
   '/mejores-xilofonos-para-ninos/',
   '/aviso-afiliados/'

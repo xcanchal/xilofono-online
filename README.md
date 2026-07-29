@@ -4,6 +4,12 @@ Xilófono virtual gratuito para tocar en el navegador — https://xilofono-onlin
 
 Astro static site hosted on GitHub Pages.
 
+The homepage and educational content are available in Spanish and English. Route pairs are defined
+once in `localized-routes.js`; English routes use natural English slugs under `/en/`. Both languages
+share the same homepage, educational-page, player, layout, and style components. Localized copy lives
+in `src/i18n/`, while canonical and `hreflang` tags are handled by
+`src/layouts/LocalizedLayout.astro` and verified during the production build.
+
 ## Development
 
 ```sh

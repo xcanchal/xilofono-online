@@ -7,9 +7,7 @@ const staticAssets = [
   'favicon.svg',
   'favicon.ico',
   'apple-touch-icon.png',
-  'canciones-faciles-para-xilofono.pdf',
-  'seo-pages.css',
-  'song-player.js'
+  'canciones-faciles-para-xilofono.pdf'
 ];
 
 await mkdir(outputDirectory, { recursive: true });

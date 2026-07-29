@@ -79,8 +79,8 @@ test('disabled affiliate modules render no commercial HTML', () => {
 
 test('printable PDF downloads record their placement', async () => {
   const [homepage, songsIndex] = await Promise.all([
-    readFile(new URL('../index.html', import.meta.url), 'utf8'),
-    readFile(new URL('../canciones-faciles-para-xilofono/index.html', import.meta.url), 'utf8')
+    readFile(new URL('../src/components/XylophoneHome.astro', import.meta.url), 'utf8'),
+    readFile(new URL('../src/components/LocalizedSeoPage.astro', import.meta.url), 'utf8')
   ]);
 
   assert.match(homepage, /data-umami-event="pdf_downloaded"/);

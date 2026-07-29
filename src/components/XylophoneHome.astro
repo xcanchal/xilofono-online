@@ -1,0 +1,122 @@
+---
+import { renderHomepageAffiliateCta } from '../lib/affiliate-html.js';
+import { homeContent } from '../i18n/home-content';
+import type { Locale } from '../i18n/locales';
+import '../styles/xylophone-home.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = homeContent[locale];
+const affiliateHtml = locale === 'es' ? renderHomepageAffiliateCta() : '';
+const clientConfig = {
+  ...content.instrument,
+  locale,
+};
+---
+
+<header class="top wrap">
+  <a class="brand-link" href={content.path}>
+    <span class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="brand">{content.brand}</span>
+  </a>
+  <nav class="language-switch" aria-label={content.languageNavLabel}>
+    <a href="/" hreflang="es" lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+    <a href="/en/" hreflang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>{content.hero.before}<em>{content.hero.emphasis}</em>{content.hero.after}</h1>
+    <p>{content.hero.description}</p>
+  </div>
+
+  <div class="stage" id={locale === 'es' ? 'tocar' : 'play'}>
+    <div class="frame">
+      <div class="rails" aria-hidden="true"></div>
+      <div class="bars" id="bars" role="group" aria-label={content.instrument.ariaLabel}></div>
+    </div>
+    <div class="controls">
+      <button class="chip" id="toggleNames" type="button"></button>
+      <button class="chip" id="toggleKeys" type="button" aria-pressed="true"></button>
+    </div>
+    <p class="hint">
+      {content.instrument.keyboardHint}
+      <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd>
+    </p>
+  </div>
+
+  <section id={locale === 'es' ? 'canciones' : 'songs'}>
+    <h2>{content.songs.title}</h2>
+    <p><Fragment set:html={content.songs.introduction} /></p>
+    <div class="songs" id="song-player">
+      {content.songs.items.map((song, index) => (
+        <article class="song" data-song-index={index}>
+          <h3>{song.title}</h3>
+          <p class="notes"><Fragment set:html={song.notes} /></p>
+          <button class="play" type="button">{content.instrument.playButton}</button>
+        </article>
+      ))}
+    </div>
+    {content.songs.guides.length > 0 && (
+      <div class="songs" aria-label={content.songs.guidesLabel}>
+        {content.songs.guides.map((guide) => (
+          <article class="song">
+            <h3><a href={guide.href}>{guide.title}</a></h3>
+            <p class="notes">{guide.description}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  {content.download && (
+    <section id="descargar">
+      <h2>{content.download.title}</h2>
+      <p><Fragment set:html={content.download.description} /></p>
+      <a
+        class="download"
+        href="/canciones-faciles-para-xilofono.pdf"
+        download
+        data-umami-event="pdf_downloaded"
+        data-umami-event-file="canciones-faciles-para-xilofono.pdf"
+        data-umami-event-placement="homepage">{content.download.label}</a>
+    </section>
+  )}
+
+  {affiliateHtml && <Fragment set:html={affiliateHtml} />}
+
+  {content.sections.map((section) => (
+    <section id={section.id}>
+      <h2>{section.title}</h2>
+      {section.paragraphs.map((paragraph) => (
+        <p><Fragment set:html={paragraph} /></p>
+      ))}
+    </section>
+  ))}
+
+  <section class="faq" id="faq">
+    <h2>{content.faqTitle}</h2>
+    {content.faq.map((item) => (
+      <details>
+        <summary>{item.question}</summary>
+        <p><Fragment set:html={item.answer} /></p>
+      </details>
+    ))}
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-content">
+    <span>{content.footer}</span>
+    <span><a href="/" hreflang="es">Español</a> · <a href="/en/" hreflang="en">English</a></span>
+  </div>
+</footer>
+
+<script id="xylophone-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
+<script>
+  import '../scripts/xylophone-player.js';
+</script>

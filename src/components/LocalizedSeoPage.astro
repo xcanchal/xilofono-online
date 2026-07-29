@@ -1,0 +1,240 @@
+---
+import {
+  getLocalizedPath,
+  songRows,
+  type LocalizedSeoPage,
+  type NoteRow,
+} from '../i18n/localized-seo-pages';
+import type { Locale } from '../i18n/locales';
+import LocalizedLayout from '../layouts/LocalizedLayout.astro';
+import '../styles/seo-pages.css';
+
+interface Props {
+  page: LocalizedSeoPage;
+}
+
+const { page } = Astro.props;
+const ui = {
+  es: {
+    brand: 'Xilófono Online',
+    language: 'Idioma',
+    playNow: 'Tocar ahora',
+    openTool: 'Abrir el xilófono online',
+    browseSongs: 'Ver canciones fáciles',
+    eightNotes: 'Las ocho notas:',
+    notesAria: 'Las ocho notas del xilófono',
+    guidesTitle: 'Guías paso a paso',
+    guidesText:
+      'Practica una canción concreta con sus notas, consejos para los saltos difíciles y acceso directo al xilófono virtual.',
+    listen: '▶ Escuchar',
+    playing: 'Reproduciendo…',
+    download: '⬇ Descargar el PDF para imprimir',
+    footer: 'Recursos gratuitos para tocar y aprender música.',
+  },
+  en: {
+    brand: 'Online Xylophone',
+    language: 'Language',
+    playNow: 'Play now',
+    openTool: 'Open the online xylophone',
+    browseSongs: 'Browse easy songs',
+    eightNotes: 'The eight notes:',
+    notesAria: 'The eight xylophone notes',
+    guidesTitle: 'Step-by-step song guides',
+    guidesText:
+      'Use these focused guides for practice tips, playable note sequences and links back to the virtual instrument.',
+    listen: '▶ Listen',
+    playing: 'Playing…',
+    download: '',
+    footer: 'Free resources for playing and learning music.',
+  },
+} as const;
+const labels = ui[page.locale];
+const homePath = page.locale === 'es' ? '/' : '/en/';
+const playAnchor = page.locale === 'es' ? '#tocar' : '#play';
+const easySongsPath = getLocalizedPath('easy-songs', page.locale);
+const noteNames: Record<Locale, string[]> = {
+  es: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do′'],
+  en: ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'],
+};
+const names = noteNames[page.locale];
+const notePitches = ['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6'];
+const noteFrequencies = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+const showLegend = Boolean(page.collection) || page.id === 'notes';
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: page.h1,
+    url: new URL(page.path, Astro.site),
+    inLanguage: page.locale,
+    learningResourceType: page.locale === 'es' ? 'Guía práctica' : 'Practice guide',
+    teaches: page.teaches,
+  },
+];
+
+function noteLabel(note: number) {
+  return names[note - 1];
+}
+
+function notePitch(note: number) {
+  return notePitches[note - 1];
+}
+
+function noteFrequency(note: number) {
+  return noteFrequencies[note - 1];
+}
+---
+
+<LocalizedLayout
+  locale={page.locale}
+  title={page.title}
+  description={page.description}
+  ogTitle={page.ogTitle ?? page.title}
+  ogDescription={page.ogDescription ?? page.description}
+  ogLocale={page.locale === 'es' ? 'es_ES' : 'en_US'}
+  schema={schema}
+  canonicalPath={page.path}
+  alternatePaths={page.alternatePaths}
+  ogType="article"
+>
+  <header class="top wrap">
+    <span class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="brand"><a href={homePath}>{labels.brand}</a></span>
+    <a class="back" href={`${homePath}${playAnchor}`}>{labels.playNow}</a>
+    <nav class="language-switch" aria-label={labels.language}>
+      <a
+        href={page.alternatePaths.es}
+        hreflang="es"
+        lang="es"
+        aria-current={page.locale === 'es' ? 'page' : undefined}>ES</a>
+      <a
+        href={page.alternatePaths.en}
+        hreflang="en"
+        lang="en"
+        aria-current={page.locale === 'en' ? 'page' : undefined}>EN</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>{page.h1}</h1>
+      <p><Fragment set:html={page.introduction} /></p>
+    </div>
+
+    <div class="cta-row">
+      <a class="button" href={`${homePath}${playAnchor}`}>{labels.openTool}</a>
+      {!page.collection && <a href={easySongsPath}>{labels.browseSongs}</a>}
+      {page.download && (
+        <a
+          class="download"
+          href="/canciones-faciles-para-xilofono.pdf"
+          download
+          data-umami-event="pdf_downloaded"
+          data-umami-event-file="canciones-faciles-para-xilofono.pdf"
+          data-umami-event-placement="songs-index">{labels.download}</a>
+      )}
+    </div>
+
+    {showLegend && (
+      <div class="note-card note-legend" aria-label={labels.notesAria}>
+        <strong>{labels.eightNotes}</strong>
+        <div class="row">
+          {names.map((name, index) => (
+            <span class={`chip c${index + 1}`} title={notePitches[index]}>{name}</span>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {page.collection && (
+      <>
+        <section>
+          <h2>{labels.guidesTitle}</h2>
+          <p>{labels.guidesText}</p>
+          <div class="grid">
+            {page.collection.guides.map((link) => (
+              <a href={getLocalizedPath(link.pageId, page.locale)}>
+                {link.title}<span>{link.description}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <div class="song-list">
+          {page.collection.songs.map((song, index) => (
+            <article class="song-block">
+              <h2><span class="num">{index + 1}</span>{song.title}</h2>
+              <p>{song.description}</p>
+              <div class="sheet" aria-label={`${song.title} — ${labels.notesAria}`}>
+                {songRows[song.songId].map((row: NoteRow) => (
+                  <div class="row">
+                    {row.notes.map((note) => note === null
+                      ? <span class="gap" aria-hidden="true"></span>
+                      : <span class={`chip c${note}`} title={notePitch(note)}>{noteLabel(note)}</span>
+                    )}
+                    {row.repeat && <span class="rep">×{row.repeat}</span>}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+
+    {page.songGuide && (
+      <section class="song-guide">
+        <h2>{page.songGuide.title}</h2>
+        <p>{page.songGuide.introduction}</p>
+        <div class="note-card sheet" aria-label={`${page.h1} — ${labels.notesAria}`}>
+          {songRows[page.songGuide.songId].map((row: NoteRow) => (
+            <div class="row" data-repeat={row.repeat ?? 1}>
+              {row.notes.map((note) => note === null
+                ? <span class="gap" aria-hidden="true"></span>
+                : <span
+                    class={`chip c${note}`}
+                    data-frequency={noteFrequency(note)}
+                    title={notePitch(note)}>{noteLabel(note)}</span>
+              )}
+              {row.repeat && <span class="rep">×{row.repeat}</span>}
+            </div>
+          ))}
+        </div>
+        <button
+          class="button listen-song"
+          type="button"
+          data-idle-label={labels.listen}
+          data-playing-label={labels.playing}>{labels.listen}</button>
+      </section>
+    )}
+
+    {page.sections.map((section) => (
+      <section>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map((paragraph) => <p><Fragment set:html={paragraph} /></p>)}
+        {section.links && (
+          <div class="grid">
+            {section.links.map((link) => (
+              <a href={getLocalizedPath(link.pageId, page.locale)}>
+                {link.title}<span>{link.description}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    ))}
+  </main>
+
+  <footer>
+    <div class="wrap footer-content">
+      <span><a href={homePath}>{labels.brand}</a> · {labels.footer}</span>
+      <span>
+        <a href={page.alternatePaths.es} hreflang="es">Español</a>
+        {' · '}
+        <a href={page.alternatePaths.en} hreflang="en">English</a>
+      </span>
+    </div>
+  </footer>
+
+  {page.songGuide && <script is:inline src="/song-player.js" defer></script>}
+</LocalizedLayout>

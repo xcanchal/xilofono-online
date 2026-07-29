@@ -1,0 +1,23 @@
+---
+import LocalizedSeoPage from '../components/LocalizedSeoPage.astro';
+import {
+  getLocalizedSeoPages,
+  type LocalizedSeoPage as LocalizedSeoPageData,
+} from '../i18n/localized-seo-pages';
+import { locales } from '../i18n/locales';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) => getLocalizedSeoPages(locale)).map((page) => ({
+    params: { slug: page.path.replace(/^\/|\/$/g, '') },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: LocalizedSeoPageData;
+}
+
+const { page } = Astro.props;
+---
+
+<LocalizedSeoPage page={page} />
