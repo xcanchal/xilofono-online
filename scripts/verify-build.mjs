@@ -16,6 +16,7 @@ const pages = [
 ];
 const assets = [
   'CNAME',
+  'ads.txt',
   'robots.txt',
   'favicon.svg',
   'favicon.ico',

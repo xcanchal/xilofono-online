@@ -3,6 +3,7 @@ import { cp, mkdir, rm } from 'node:fs/promises';
 const outputDirectory = 'dist';
 const staticAssets = [
   'CNAME',
+  'ads.txt',
   'robots.txt',
   'favicon.svg',
   'favicon.ico',
