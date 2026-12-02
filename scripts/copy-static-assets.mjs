@@ -10,7 +10,7 @@ const staticAssets = [
   'apple-touch-icon.png',
   'canciones-faciles-para-xilofono.pdf',
   'seo-pages.css',
-  'song-player.js'
+  'xylophone.js'
 ];
 
 await mkdir(outputDirectory, { recursive: true });

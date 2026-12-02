@@ -1,0 +1,138 @@
+---
+import Meta from "../components/Meta.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { NOTE_CLASS, flattenMelody, parseMelody } from "../data/melody.js";
+import { SITE } from "../data/site.js";
+import { songBySlug, songs } from "../data/songs.js";
+
+export function getStaticPaths() {
+  return songs.map((song) => ({ params: { slug: song.slug }, props: { song } }));
+}
+
+const { song } = Astro.props;
+const phrases = parseMelody(song.melody);
+let step = 0;
+const rows = phrases.map((events) => events.map((event) => {
+  if (!event.n) return { rest: true, d: event.d };
+  const index = step;
+  step += 1;
+  return {
+    rest: false,
+    n: event.n,
+    d: event.d,
+    i: index,
+    num: index + 1,
+    cls: NOTE_CLASS[event.n]
+  };
+}));
+const events = flattenMelody(song.melody);
+const related = song.related.map((slug) => songBySlug(slug));
+const pageUrl = `${SITE}/${song.slug}/`;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Xilófono online", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Canciones para xilófono", item: `${SITE}/canciones-para-xilofono/` },
+        { "@type": "ListItem", position: 3, name: song.title, item: pageUrl }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      name: song.h1,
+      url: pageUrl,
+      inLanguage: "es",
+      isAccessibleForFree: true,
+      learningResourceType: "Musical practice",
+      teaches: song.teaches,
+      description: song.description
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <Meta title={song.seoTitle} description={song.description} path={`/${song.slug}/`} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main class="wrap">
+      <p class="crumbs"><a href="/">Xilófono online</a> / <a href="/canciones-para-xilofono/">Canciones para xilófono</a> / {song.title}</p>
+      <div class="hero">
+        <h1>{song.h1}</h1>
+        <p>{song.blurb} Se toca en el xilófono de abajo: las láminas se iluminan con el mismo color que las notas.</p>
+      </div>
+
+      <div
+        class="stage"
+        id="tocar"
+        data-bpm={song.bpm}
+        data-events={JSON.stringify(events)}
+      >
+        <div class="frame">
+          <div class="rails" aria-hidden="true"></div>
+          <div class="bars" id="bars" role="group" aria-label={`Xilófono para tocar ${song.title}`}></div>
+        </div>
+        <div class="controls">
+          <button class="control" type="button" id="toggleNames" aria-pressed="false">Notación: Do Re Mi</button>
+          <button class="control" type="button" id="toggleKeys" aria-pressed="false">Mostrar teclas</button>
+          <button class="control" type="button" id="toggleNumbers" aria-pressed="true">Ocultar números</button>
+        </div>
+        <p class="hint">Teclado: <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd>, de Do grave a Do agudo. En el móvil o el celular se toca con el dedo.</p>
+        <div class="cta-row">
+          <button class="button" type="button" id="playSong" aria-pressed="false">Escuchar y seguir</button>
+          <button class="button secondary" type="button" id="stopSong" disabled>Parar</button>
+        </div>
+      </div>
+
+      <section>
+        <h2>Cómo tocarla</h2>
+        {song.how.map((paragraph) => <p>{paragraph}</p>)}
+        {song.adaptation && <p class="callout">{song.adaptation}</p>}
+      </section>
+
+      <section>
+        <h2>Notas</h2>
+        <p>El número marca el orden. La nota más ancha dura más. Los colores son los de las láminas: Do, Re, Mi, Fa, Sol, La, Si y Do agudo.</p>
+        <div class="note-card sheet" aria-label={`Notas de ${song.title} en orden`}>
+          {rows.map((row) => (
+            <div class="row">
+              {row.map((event) => event.rest ? (
+                <span class="gap" style={`width:${Math.max(12, Math.round(event.d * 16))}px`} aria-hidden="true"></span>
+              ) : (
+                <span class:list={["chip", event.cls]} data-i={String(event.i)} data-note={event.n} style={`--w:${Math.min(event.d, 3)}`}>
+                  <span class="ord">{event.num}</span>{event.n}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Para niños y para clase</h2>
+        <p>{song.tip}</p>
+        <p>Cuando ya sale en pantalla, el mismo orden de notas sirve en un instrumento de madera o de metal. En la <a href="/mejores-xilofonos-para-ninos/">guía para elegir un xilófono o metalófono</a> está qué mirar (8 láminas, tamaño, colores) antes de comprar uno para casa o para el aula.</p>
+      </section>
+
+      <section>
+        <h2>Otras canciones</h2>
+        <div class="grid">
+          {related.map((item) => (
+            <a href={`/${item.slug}/`}>{item.title}<span>{item.blurb}</span></a>
+          ))}
+          <a href="/canciones-para-xilofono/">Todas las canciones para xilófono<span>Las {songs.length} melodías, para tocar en el navegador.</span></a>
+          <a href="/">Xilófono online<span>El instrumento libre, sin una canción puesta.</span></a>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+    <script is:inline src="/xylophone.js" defer></script>
+  </body>
+</html>

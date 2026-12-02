@@ -3,13 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xilófono Online — Toca el Xilófono Virtual Gratis con Todas las Notas</title>
-<meta name="description" content="Toca el xilófono online gratis desde tu navegador. Xilófono virtual interactivo con todas las notas (Do, Re, Mi…), sonido real, teclado y canciones fáciles para aprender.">
+<title>Xilófono online gratis: toca el xilófono virtual</title>
+<meta name="description" content="Toca el xilófono online gratis: un xilófono virtual de 8 notas, con teclado y pantalla táctil, para niños y para clase. En el aula también se llama metalófono.">
 <link rel="canonical" href="https://xilofono-online.com/">
-<meta property="og:title" content="Xilófono Online — Toca el Xilófono Virtual Gratis">
-<meta property="og:description" content="Xilófono virtual interactivo con todas las notas. Toca con el ratón, el dedo o el teclado. Gratis y sin descargas.">
+<link rel="alternate" hreflang="es" href="https://xilofono-online.com/">
+<link rel="alternate" hreflang="x-default" href="https://xilofono-online.com/">
+<meta property="og:title" content="Xilófono online gratis: toca el xilófono virtual">
+<meta property="og:description" content="Xilófono virtual de 8 notas para tocar con el dedo, el ratón o el teclado. Gratis, sin descargas, para casa y para clase.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://xilofono-online.com/">
+<meta property="og:site_name" content="Xilófono Online">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:locale:alternate" content="es_CL">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -53,6 +61,12 @@
   .logo span:nth-child(3){height:17px;background:var(--c4)}
   .logo span:nth-child(4){height:13px;background:var(--c5)}
   .brand{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem}
+  header.top .back{margin-left:auto;font-weight:700;font-size:.95rem}
+  .skip{
+    position:absolute;left:12px;top:8px;transform:translateY(-140%);
+    background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;z-index:5;
+  }
+  .skip:focus{transform:none}
 
   .hero{text-align:center;padding:34px 0 10px}
   .hero h1{font-size:clamp(2.1rem,6vw,3.3rem)}
@@ -62,28 +76,32 @@
   /* ============ instrument ============ */
   .stage{margin:34px 0 8px}
   .frame{
+    --pad-y:clamp(18px,4vw,40px);
+    --h:220px;
+    --low:52px;
+    --high:112px;
     position:relative;
     background:var(--card);
     border:1px solid var(--line);
     border-radius:var(--radius);
-    padding:clamp(18px,4vw,40px) clamp(14px,3vw,34px);
+    padding:var(--pad-y) clamp(14px,3vw,34px);
     box-shadow:0 14px 34px rgba(34,48,58,.08);
   }
-  .rails{position:absolute;left:6%;right:6%;top:0;bottom:0;pointer-events:none}
+  .rails{position:absolute;left:6%;right:6%;top:var(--pad-y);bottom:var(--pad-y);pointer-events:none}
   .rails::before,.rails::after{
     content:"";position:absolute;left:0;right:0;height:16px;border-radius:8px;
     background:linear-gradient(180deg,var(--rail),var(--rail-dark));
     box-shadow:0 3px 6px rgba(0,0,0,.15);
   }
-  .rails::before{top:28%}
-  .rails::after{bottom:22%}
+  .rails::before{bottom:calc(var(--high) - 3.5px)}
+  .rails::after{bottom:calc(var(--low) - 3.5px)}
   .bars{
     position:relative;
-    display:flex;justify-content:center;align-items:center;
+    display:flex;justify-content:center;align-items:flex-end;
     gap:clamp(6px,1.6vw,14px);
+    min-height:var(--h);
   }
   .bar{
-    --h:220px;
     width:clamp(30px,9vw,64px);
     height:calc(var(--h) * var(--scale,1));
     border:none;border-radius:999px;
@@ -91,10 +109,12 @@
     color:#fff;
     font-family:'Fredoka',sans-serif;font-weight:600;
     font-size:clamp(.8rem,2.4vw,1.05rem);
+    line-height:1.05;
     display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-    padding-bottom:14px;gap:2px;
+    padding-bottom:8px;gap:1px;
     cursor:pointer;
     position:relative;
+    z-index:1;
     box-shadow:inset 0 -6px 0 rgba(0,0,0,.18), inset 0 3px 0 rgba(255,255,255,.28), 0 6px 12px rgba(34,48,58,.18);
     transition:transform .08s ease, filter .08s ease;
     touch-action:manipulation;
@@ -106,9 +126,9 @@
     background:rgba(0,0,0,.22);
     box-shadow:inset 0 1px 2px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.25);
   }
-  .bar::before{top:12%}
-  .bar::after{bottom:26%}
-  .bar .key{font-size:.68rem;opacity:.75;font-family:'Karla',sans-serif;font-weight:700;letter-spacing:.05em}
+  .bar::before{bottom:var(--high)}
+  .bar::after{bottom:var(--low)}
+  .bar .key{font-size:.68rem;opacity:.75;font-family:'Karla',sans-serif;font-weight:700;letter-spacing:.05em;min-height:0}
   .bar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .bar.hit{transform:translateY(4px) scaleY(.985);filter:brightness(1.25) saturate(1.2)}
   .bar.glow{filter:brightness(1.3);box-shadow:0 0 0 4px rgba(34,48,58,.15), inset 0 -6px 0 rgba(0,0,0,.18)}
@@ -120,12 +140,12 @@
   .chip{
     border:1px solid var(--line);background:var(--card);color:var(--ink);
     border-radius:999px;padding:8px 16px;font-family:'Karla',sans-serif;
-    font-weight:700;font-size:.9rem;cursor:pointer;transition:background .15s;
+    font-weight:700;font-size:.9rem;cursor:pointer;
   }
   .chip:hover{background:#EDF1EA}
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .hint{text-align:center;color:var(--ink-soft);font-size:.9rem;padding-bottom:8px}
-  .hint kbd{
+  .hint kbd, section kbd{
     background:var(--card);border:1px solid var(--line);border-bottom-width:2px;
     border-radius:6px;padding:1px 7px;font-size:.8rem;font-family:'Karla',sans-serif;font-weight:700;
   }
@@ -188,7 +208,7 @@
   }
 
   @media (max-width:560px){
-    .bar{--h:160px}
+    .frame{--h:176px;--low:42px;--high:86px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -197,17 +217,18 @@
 </style>
 </head>
 <body>
-
+<a class="skip" href="#tocar">Saltar al xilófono</a>
 <header class="top wrap">
   <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="brand">Xilófono Online</div>
+  <a class="back" href="/canciones-para-xilofono/">Canciones</a>
 </header>
 
 <main class="wrap">
 
   <div class="hero">
-    <h1>Toca el <em>xilófono online</em>, gratis y sin descargas</h1>
-    <p>Un xilófono virtual con todas las notas. Toca con el ratón, con el dedo en el móvil o con tu teclado, y aprende canciones fáciles nota a nota.</p>
+    <h1><em>Xilófono online</em> para tocar gratis</h1>
+    <p>Un xilófono virtual de 8 notas. En clase a veces se llama metalófono: mismas notas, otras láminas. Se toca con el dedo, el ratón o el teclado, sin descargas.</p>
   </div>
 
   <div class="stage" id="tocar">
@@ -217,50 +238,69 @@
     </div>
     <div class="controls">
       <button class="chip" id="toggleNames" aria-pressed="false">Notación: Do Re Mi</button>
-      <button class="chip" id="toggleKeys" aria-pressed="true">Mostrar teclas</button>
+      <button class="chip" id="toggleKeys" aria-pressed="false">Mostrar teclas</button>
     </div>
     <p class="hint">También puedes tocar con el teclado: <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd></p>
   </div>
 
+  <section id="como-usar">
+    <h2>Cómo tocar este xilófono virtual</h2>
+    <p><strong>Con el dedo o el ratón.</strong> Pulsa una lámina. En el móvil, la tablet o el celular basta con tocar la pantalla. Si no se oye, quita el silencio del aparato.</p>
+    <p><strong>Con el teclado.</strong> De la A a la K: <kbd>A</kbd> Do, <kbd>S</kbd> Re, <kbd>D</kbd> Mi, <kbd>F</kbd> Fa, <kbd>G</kbd> Sol, <kbd>H</kbd> La, <kbd>J</kbd> Si y <kbd>K</kbd> Do agudo. «Mostrar teclas» las escribe sobre cada lámina.</p>
+    <p><strong>Para niños y para clase.</strong> El color de la lámina es el color de la nota. Se puede proyectar, pedir un eco de dos notas o abrir una canción y seguir el número. Hay más ideas en <a href="/xilofono-virtual-para-ninos/">xilófono virtual para niños</a> y en las <a href="/canciones-para-xilofono/">canciones para xilófono</a>.</p>
+  </section>
+
   <section id="canciones">
-    <h2>Canciones fáciles para xilófono</h2>
-    <p>Empieza con estas melodías populares. Pulsa «Escuchar» para ver cómo se iluminan las notas en el xilófono y después intenta repetirlas tú. Y cuando quieras más, tienes 10 <a href="/canciones-faciles-para-xilofono/">canciones fáciles para xilófono con notas de colores</a>, listas para seguir nota a nota.</p>
+    <h2>Canciones para tocar</h2>
+    <p>Pulsa «Escuchar» para oír la melodía con las láminas iluminadas. Puedes pararla con el mismo botón. En la página de cada canción están los números, el ritmo escrito y cómo practicarla. Las 14 están juntas en <a href="/canciones-para-xilofono/">canciones para xilófono</a>.</p>
     <div class="songs" id="songs">
       <article class="song" data-song-index="0">
-        <h3>Estrellita, ¿dónde estás?</h3>
+        <h3><a href="/estrellita-xilofono/">Estrellita, ¿dónde estás?</a></h3>
         <p class="notes"><b>Notas:</b> Do Do Sol Sol La La Sol · Fa Fa Mi Mi Re Re Do</p>
-        <button class="play">▶ Escuchar</button>
+        <button class="play" type="button">▶ Escuchar</button>
       </article>
       <article class="song" data-song-index="1">
-        <h3>Martinillo (Frère Jacques)</h3>
+        <h3><a href="/martinillo-xilofono/">Martinillo (Frère Jacques)</a></h3>
         <p class="notes"><b>Notas:</b> Do Re Mi Do · Do Re Mi Do · Mi Fa Sol · Mi Fa Sol</p>
-        <button class="play">▶ Escuchar</button>
+        <button class="play" type="button">▶ Escuchar</button>
       </article>
       <article class="song" data-song-index="2">
-        <h3>Himno de la Alegría</h3>
+        <h3><a href="/himno-alegria-xilofono/">Himno de la alegría</a></h3>
         <p class="notes"><b>Notas:</b> Mi Mi Fa Sol · Sol Fa Mi Re · Do Do Re Mi · Mi Re Re</p>
-        <button class="play">▶ Escuchar</button>
+        <button class="play" type="button">▶ Escuchar</button>
       </article>
     </div>
-    <div class="songs" aria-label="Guías de canciones para xilófono">
+    <div class="songs" aria-label="Más canciones para xilófono">
       <article class="song">
-        <h3><a href="/estrellita-xilofono/">Estrellita en xilófono</a></h3>
-        <p class="notes">Notas de colores para tocar Estrellita en un xilófono infantil de 8 láminas.</p>
+        <h3><a href="/cumpleanos-feliz-xilofono/">Cumpleaños feliz</a></h3>
+        <p class="notes">La canción del pastel, adaptada a 8 láminas.</p>
       </article>
       <article class="song">
-        <h3><a href="/cumpleanos-feliz-xilofono/">Cumpleaños feliz en xilófono</a></h3>
-        <p class="notes">Adaptación fácil de Cumpleaños feliz con notas Do Re Mi.</p>
+        <h3><a href="/los-pollitos-dicen-xilofono/">Los pollitos dicen</a></h3>
+        <p class="notes">Sol Mi Mi, Fa Re Re, para infantil.</p>
       </article>
       <article class="song">
-        <h3><a href="/himno-alegria-xilofono/">Himno de la Alegría en xilófono</a></h3>
-        <p class="notes">Melodía sencilla para practicar movimientos por notas vecinas.</p>
+        <h3><a href="/la-cucaracha-xilofono/">La cucaracha</a></h3>
+        <p class="notes">El estribillo, con tres golpes cortos.</p>
+      </article>
+      <article class="song">
+        <h3><a href="/jingle-bells-xilofono/">Jingle Bells</a></h3>
+        <p class="notes">Cascabeles de Navidad, para esta época.</p>
+      </article>
+      <article class="song">
+        <h3><a href="/arroz-con-leche-xilofono/">Arroz con leche</a></h3>
+        <p class="notes">La canción de corro. El Si bemol suena Si natural.</p>
+      </article>
+      <article class="song">
+        <h3><a href="/canciones-para-xilofono/">Ver las 14 canciones</a></h3>
+        <p class="notes">Debajo de un botón, El patio de mi casa, Noche de paz y el resto.</p>
       </article>
     </div>
   </section>
 
   <section id="descargar">
     <h2>Descarga las canciones para imprimir</h2>
-    <p>¿Prefieres practicar en papel o repartir las melodías en clase? Descarga gratis el PDF <strong>«10 canciones fáciles para xilófono»</strong>: incluye estas canciones y más, escritas con notas de colores para xilófonos de 8 láminas, listas para imprimir y usar en casa o en el aula. También puedes verlas todas en la página de <a href="/canciones-faciles-para-xilofono/">canciones fáciles para xilófono</a>.</p>
+    <p>¿Prefieres practicar en papel o repartir las melodías en clase? Descarga gratis el PDF <strong>«10 canciones fáciles para xilófono»</strong>, con notas de colores para instrumentos de 8 láminas. También puedes verlas en <a href="/canciones-faciles-para-xilofono/">canciones fáciles para xilófono</a> o tocarlas en <a href="/canciones-para-xilofono/">canciones para xilófono</a>.</p>
     <a class="download" href="/canciones-faciles-para-xilofono.pdf" download data-umami-event="pdf_downloaded" data-umami-event-file="canciones-faciles-para-xilofono.pdf" data-umami-event-placement="homepage">⬇ Descargar el PDF gratis</a>
   </section>
 
@@ -269,14 +309,14 @@
   <section id="que-es">
     <h2>¿Qué es un xilófono online?</h2>
     <p>Un xilófono online es un instrumento musical virtual que reproduce el sonido y el funcionamiento de un xilófono real directamente en el navegador. Cada lámina de color corresponde a una nota musical: las láminas más largas producen sonidos graves y las más cortas, sonidos agudos, exactamente igual que en el instrumento de percusión original.</p>
-    <p>Esta versión utiliza síntesis de audio en tiempo real para imitar el timbre brillante y percusivo del xilófono de madera. No necesitas instalar nada ni crear una cuenta: funciona en ordenadores, tablets y móviles.</p>
+    <p>Esta versión utiliza síntesis de audio en tiempo real para imitar el timbre brillante y percusivo del xilófono de madera. No necesitas instalar nada ni crear una cuenta: funciona en la computadora u ordenador, en la tablet y en el móvil.</p>
     <p>Para saber más acerca de la historia de este instrumento de percusión, sus orígenes en Asia y África y sus variantes como la marimba o el vibráfono, puedes consultar el <a href="https://es.wikipedia.org/wiki/Xil%C3%B3fono" target="_blank" rel="noopener">artículo sobre el xilófono en Wikipedia</a>.</p>
   </section>
 
   <section id="como-tocar">
-    <h2>Cómo tocar el xilófono virtual</h2>
-    <p>Hay tres formas de hacer sonar las láminas: haciendo clic con el ratón, tocando la pantalla en dispositivos táctiles, o usando las teclas de la fila central del teclado (de la A a la K). Cada lámina muestra su nota en solfeo (Do, Re, Mi, Fa, Sol, La, Si, Do) o en notación anglosajona (C, D, E, F, G, A, B, C), según la opción que elijas.</p>
-    <p>Un buen ejercicio para empezar es tocar la escala completa de grave a agudo y de agudo a grave, primero despacio y luego cada vez más rápido. Después, prueba las canciones guiadas: el xilófono ilumina cada nota en orden para que puedas seguir la melodía.</p>
+    <h2>Por dónde seguir cuando ya suena</h2>
+    <p>Un buen ejercicio es la escala, de grave a agudo y de vuelta, primero despacio. Los nombres se pueden ver en solfeo (Do, Re, Mi) o en letras (C, D, E). La correspondencia está en el <a href="/xilofono-online-con-notas/">xilófono online con notas</a>.</p>
+    <p>Después, una canción corta. El instrumento ilumina cada lámina para poder repetirla. Las melodías con su ritmo están en <a href="/canciones-para-xilofono/">canciones para xilófono</a>.</p>
   </section>
 
   <section id="notas">
@@ -287,37 +327,54 @@
 
   <section id="para-ninos">
     <h2>Xilófono virtual para niños</h2>
-    <p>El instrumento también sirve para actividades breves en casa o en clase: repetir patrones, subir y bajar la escala, o seguir canciones por colores. Tienes ideas concretas en la guía de <a href="/xilofono-virtual-para-ninos/">xilófono virtual para niños</a>.</p>
+    <p>También sirve para actividades breves en casa o en clase: repetir patrones, subir y bajar la escala, o seguir canciones por colores. Hay propuestas en <a href="/xilofono-virtual-para-ninos/">xilófono virtual para niños</a>.</p>
   </section>
 
   <section class="faq" id="faq">
     <h2>Preguntas frecuentes</h2>
     <details>
       <summary>¿El xilófono online es gratis?</summary>
-      <p>Sí, es completamente gratuito. No requiere registro, descargas ni instalación: se toca directamente desde el navegador.</p>
+      <p>Sí. Se toca en el navegador, sin registro, sin descarga y sin instalar nada.</p>
     </details>
     <details>
-      <summary>¿Funciona en el móvil?</summary>
-      <p>Sí. El xilófono es táctil y se adapta a pantallas pequeñas. En móviles y tablets basta con tocar las láminas con el dedo. Recuerda quitar el modo silencio para escuchar el sonido.</p>
+      <summary>¿Funciona en el móvil o en el celular?</summary>
+      <p>Sí. Las láminas se tocan con el dedo y la página se adapta a la pantalla. Si no hay sonido, revisa que el móvil o el celular no esté en silencio.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se toca el xilófono virtual?</summary>
+      <p>Con el dedo, con el ratón o con el teclado, de la A a la K: Do, Re, Mi, Fa, Sol, La, Si y Do agudo. El botón de notación cambia los nombres a C, D, E.</p>
     </details>
     <details>
       <summary>¿Qué notas tiene este xilófono virtual?</summary>
-      <p>Incluye las 8 notas de la escala de Do mayor: Do, Re, Mi, Fa, Sol, La, Si y Do agudo, la misma disposición que un xilófono escolar de 8 láminas.</p>
+      <p>Las 8 de la escala de Do mayor, de Do grave a Do agudo. Es el mismo rango de muchos xilófonos y metalófonos escolares.</p>
     </details>
     <details>
-      <summary>¿Puedo usarlo en clase de música?</summary>
-      <p>Por supuesto. Es un recurso pensado también para docentes: funciona en pizarras digitales y ordenadores de aula, y las canciones guiadas ayudan al alumnado a seguir las melodías nota a nota.</p>
+      <summary>¿Puedo usarlo en clase?</summary>
+      <p>Sí. Funciona en el ordenador o la computadora del aula y en una pantalla proyectada. Las canciones iluminan cada nota para que el grupo las siga.</p>
+    </details>
+    <details>
+      <summary>¿Es un xilófono o un metalófono?</summary>
+      <p>Los dos se tocan igual en esta página: 8 láminas, de Do a Do. El xilófono suele ser de madera y el metalófono, de metal. En clase se usan los dos nombres.</p>
+    </details>
+    <details>
+      <summary>¿Qué canciones puedo tocar?</summary>
+      <p>Hay 14 melodías tradicionales en la página de canciones para xilófono: Estrellita, Cumpleaños feliz, Los pollitos dicen, La cucaracha, villancicos y otras. Todas entran en las 8 notas.</p>
     </details>
     <details>
       <summary>¿Xilófono se escribe con X o con S?</summary>
-      <p>La forma correcta en español es «xilófono», con X, del griego <em>xylon</em> (madera) y <em>phōnē</em> (sonido). Aun así, es habitual verlo escrito como «silofono» o «xilofono» sin tilde en las búsquedas.</p>
+      <p>La forma correcta en español es «xilófono», con X, del griego xylon (madera) y phōnē (sonido). Aun así, es habitual buscarlo como «silofono» o «xilofono» sin tilde.</p>
     </details>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Xilófono Online · Un instrumento virtual gratuito para jugar y aprender música.</div>
+  <div class="wrap">
+    <a href="/">Xilófono online</a>
+    · <a href="/canciones-para-xilofono/">Canciones para xilófono</a>
+    · <a href="/xilofono-virtual-para-ninos/">Para niños</a>
+    · <a href="/mejores-xilofonos-para-ninos/">Elegir un xilófono</a>
+  </div>
 </footer>
 
 <script type="application/ld+json">
@@ -332,175 +389,27 @@
       "operatingSystem": "Web",
       "inLanguage": "es",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-      "description": "Xilófono virtual gratuito para tocar online con todas las notas de la escala de Do mayor."
+      "description": "Xilófono virtual gratuito para tocar online con las 8 notas de la escala de Do mayor."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type":"Question","name":"¿El xilófono online es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, es completamente gratuito. No requiere registro, descargas ni instalación."}},
-        {"@type":"Question","name":"¿Funciona en el móvil?","acceptedAnswer":{"@type":"Answer","text":"Sí, el xilófono es táctil y se adapta a pantallas pequeñas de móviles y tablets."}},
-        {"@type":"Question","name":"¿Qué notas tiene este xilófono virtual?","acceptedAnswer":{"@type":"Answer","text":"Incluye las 8 notas de la escala de Do mayor: Do, Re, Mi, Fa, Sol, La, Si y Do agudo."}},
-        {"@type":"Question","name":"¿Puedo usarlo en clase de música?","acceptedAnswer":{"@type":"Answer","text":"Sí, funciona en pizarras digitales y ordenadores de aula, con canciones guiadas para el alumnado."}}
+        {"@type":"Question","name":"¿El xilófono online es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Se toca en el navegador, sin registro, sin descarga y sin instalar nada."}},
+        {"@type":"Question","name":"¿Funciona en el móvil o en el celular?","acceptedAnswer":{"@type":"Answer","text":"Sí. Las láminas se tocan con el dedo y la página se adapta a la pantalla. Si no hay sonido, revisa que el móvil o el celular no esté en silencio."}},
+        {"@type":"Question","name":"¿Cómo se toca el xilófono virtual?","acceptedAnswer":{"@type":"Answer","text":"Con el dedo, con el ratón o con el teclado, de la A a la K: Do, Re, Mi, Fa, Sol, La, Si y Do agudo. El botón de notación cambia los nombres a C, D, E."}},
+        {"@type":"Question","name":"¿Qué notas tiene este xilófono virtual?","acceptedAnswer":{"@type":"Answer","text":"Las 8 de la escala de Do mayor, de Do grave a Do agudo. Es el mismo rango de muchos xilófonos y metalófonos escolares."}},
+        {"@type":"Question","name":"¿Puedo usarlo en clase?","acceptedAnswer":{"@type":"Answer","text":"Sí. Funciona en el ordenador o la computadora del aula y en una pantalla proyectada. Las canciones iluminan cada nota para que el grupo las siga."}},
+        {"@type":"Question","name":"¿Es un xilófono o un metalófono?","acceptedAnswer":{"@type":"Answer","text":"Los dos se tocan igual en esta página: 8 láminas, de Do a Do. El xilófono suele ser de madera y el metalófono, de metal. En clase se usan los dos nombres."}},
+        {"@type":"Question","name":"¿Qué canciones puedo tocar?","acceptedAnswer":{"@type":"Answer","text":"Hay 14 melodías tradicionales en la página de canciones para xilófono: Estrellita, Cumpleaños feliz, Los pollitos dicen, La cucaracha, villancicos y otras. Todas entran en las 8 notas."}},
+        {"@type":"Question","name":"¿Xilófono se escribe con X o con S?","acceptedAnswer":{"@type":"Answer","text":"La forma correcta en español es «xilófono», con X, del griego xylon (madera) y phōnē (sonido). Aun así, es habitual buscarlo como «silofono» o «xilofono» sin tilde."}}
       ]
     }
   ]
 }
 </script>
 
-<script>
-(function(){
-  "use strict";
-
-  var NOTES = [
-    {sol:"Do",  eng:"C5", f:523.25, col:"var(--c1)", key:"A", h:1.00},
-    {sol:"Re",  eng:"D5", f:587.33, col:"var(--c2)", key:"S", h:0.94},
-    {sol:"Mi",  eng:"E5", f:659.25, col:"var(--c3)", key:"D", h:0.88},
-    {sol:"Fa",  eng:"F5", f:698.46, col:"var(--c4)", key:"F", h:0.82},
-    {sol:"Sol", eng:"G5", f:783.99, col:"var(--c5)", key:"G", h:0.76},
-    {sol:"La",  eng:"A5", f:880.00, col:"var(--c6)", key:"H", h:0.70},
-    {sol:"Si",  eng:"B5", f:987.77, col:"var(--c7)", key:"J", h:0.64},
-    {sol:"Do'", eng:"C6", f:1046.50,col:"var(--c8)", key:"K", h:0.58}
-  ];
-
-  var SONGS = [
-    {name:"Estrellita, ¿dónde estás?", seq:[1,1,5,5,6,6,5,null, 4,4,3,3,2,2,1,null], bpm:170,
-     label:"Do Do Sol Sol La La Sol · Fa Fa Mi Mi Re Re Do"},
-    {name:"Martinillo (Frère Jacques)", seq:[1,2,3,1,null, 1,2,3,1,null, 3,4,5,null, 3,4,5,null], bpm:190,
-     label:"Do Re Mi Do · Do Re Mi Do · Mi Fa Sol · Mi Fa Sol"},
-    {name:"Himno de la Alegría", seq:[3,3,4,5,null, 5,4,3,2,null, 1,1,2,3,null, 3,2,2,null], bpm:200,
-     label:"Mi Mi Fa Sol · Sol Fa Mi Re · Do Do Re Mi · Mi Re Re"}
-  ];
-
-  var ctx = null;
-  function audio(){
-    if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if(ctx.state === "suspended") ctx.resume();
-    return ctx;
-  }
-
-  // Xylophone-ish synthesis: fundamental + tuned overtone (3f) + bright click, fast decay
-  function strike(freq){
-    var ac = audio(), t = ac.currentTime;
-    var out = ac.createGain();
-    out.gain.setValueAtTime(0.5, t);
-    out.connect(ac.destination);
-
-    [[1, 1.0, 0.9], [3, 0.35, 0.35], [6.3, 0.12, 0.12]].forEach(function(p){
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(freq * p[0], t);
-      g.gain.setValueAtTime(p[1], t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
-      o.connect(g); g.connect(out);
-      o.start(t); o.stop(t + p[2] + 0.05);
-    });
-
-    // mallet click
-    var len = ac.sampleRate * 0.02;
-    var buf = ac.createBuffer(1, len, ac.sampleRate);
-    var d = buf.getChannelData(0);
-    for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
-    var n = ac.createBufferSource(), ng = ac.createGain(), hp = ac.createBiquadFilter();
-    hp.type="highpass"; hp.frequency.value = 2000;
-    ng.gain.setValueAtTime(0.25, t);
-    n.buffer = buf; n.connect(hp); hp.connect(ng); ng.connect(out);
-    n.start(t);
-  }
-
-  var barsEl = document.getElementById("bars");
-  var barEls = [];
-  var useEnglish = false, showKeys = true;
-
-  NOTES.forEach(function(note, i){
-    var b = document.createElement("button");
-    b.className = "bar";
-    b.style.setProperty("--col", note.col);
-    b.style.setProperty("--scale", note.h);
-    b.setAttribute("aria-label", "Nota " + note.sol + " (" + note.eng + ")");
-    b.innerHTML = '<span class="name"></span><span class="key"></span>';
-    b.addEventListener("pointerdown", function(e){ e.preventDefault(); play(i); });
-    b.addEventListener("keydown", function(e){
-      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); play(i); }
-    });
-    barsEl.appendChild(b);
-    barEls.push(b);
-  });
-
-  function labels(){
-    NOTES.forEach(function(note, i){
-      barEls[i].querySelector(".name").textContent = useEnglish ? note.eng : note.sol;
-      barEls[i].querySelector(".key").textContent = showKeys ? note.key : "";
-    });
-  }
-  labels();
-
-  function play(i){
-    strike(NOTES[i].f);
-    var b = barEls[i];
-    b.classList.remove("hit");
-    void b.offsetWidth;
-    b.classList.add("hit");
-    setTimeout(function(){ b.classList.remove("hit"); }, 130);
-  }
-
-  // keyboard
-  var keymap = {};
-  NOTES.forEach(function(n,i){ keymap[n.key.toLowerCase()] = i; });
-  document.addEventListener("keydown", function(e){
-    if(e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-    var tag = document.activeElement && document.activeElement.tagName;
-    if(tag === "INPUT" || tag === "TEXTAREA") return;
-    var i = keymap[e.key.toLowerCase()];
-    if(i !== undefined) play(i);
-  });
-
-  // toggles
-  var tn = document.getElementById("toggleNames");
-  tn.addEventListener("click", function(){
-    useEnglish = !useEnglish;
-    tn.setAttribute("aria-pressed", String(useEnglish));
-    tn.textContent = useEnglish ? "Notación: C D E" : "Notación: Do Re Mi";
-    labels();
-  });
-  var tk = document.getElementById("toggleKeys");
-  tk.addEventListener("click", function(){
-    showKeys = !showKeys;
-    tk.setAttribute("aria-pressed", String(showKeys));
-    labels();
-  });
-
-  // songs
-  var playing = false;
-  document.querySelectorAll("#songs .song").forEach(function(card){
-    var song = SONGS[Number(card.getAttribute("data-song-index"))];
-    var btn = card.querySelector(".play");
-    if(!song || !btn) return;
-    btn.addEventListener("click", function(){
-      if(playing) return;
-      playing = true;
-      document.querySelectorAll(".play").forEach(function(b){ b.disabled = true; });
-      audio();
-      var beat = 60000 / song.bpm;
-      song.seq.forEach(function(deg, idx){
-        setTimeout(function(){
-          if(deg){
-            var i = deg - 1;
-            play(i);
-            barEls[i].classList.add("glow");
-            setTimeout(function(){ barEls[i].classList.remove("glow"); }, beat * 0.8);
-          }
-          if(idx === song.seq.length - 1){
-            setTimeout(function(){
-              playing = false;
-              document.querySelectorAll(".play").forEach(function(b){ b.disabled = false; });
-            }, beat);
-          }
-        }, idx * beat);
-      });
-    });
-  });
-})();
-</script>
+<script type="application/json" id="home-songs">[{"bpm":92,"events":[{"n":"Do","d":1,"i":0},{"n":"Do","d":1,"i":1},{"n":"Sol","d":1,"i":2},{"n":"Sol","d":1,"i":3},{"n":"La","d":1,"i":4},{"n":"La","d":1,"i":5},{"n":"Sol","d":2,"i":6},{"n":"Fa","d":1,"i":7},{"n":"Fa","d":1,"i":8},{"n":"Mi","d":1,"i":9},{"n":"Mi","d":1,"i":10},{"n":"Re","d":1,"i":11},{"n":"Re","d":1,"i":12},{"n":"Do","d":2,"i":13},{"n":"Sol","d":1,"i":14},{"n":"Sol","d":1,"i":15},{"n":"Fa","d":1,"i":16},{"n":"Fa","d":1,"i":17},{"n":"Mi","d":1,"i":18},{"n":"Mi","d":1,"i":19},{"n":"Re","d":2,"i":20},{"n":"Sol","d":1,"i":21},{"n":"Sol","d":1,"i":22},{"n":"Fa","d":1,"i":23},{"n":"Fa","d":1,"i":24},{"n":"Mi","d":1,"i":25},{"n":"Mi","d":1,"i":26},{"n":"Re","d":2,"i":27},{"n":"Do","d":1,"i":28},{"n":"Do","d":1,"i":29},{"n":"Sol","d":1,"i":30},{"n":"Sol","d":1,"i":31},{"n":"La","d":1,"i":32},{"n":"La","d":1,"i":33},{"n":"Sol","d":2,"i":34},{"n":"Fa","d":1,"i":35},{"n":"Fa","d":1,"i":36},{"n":"Mi","d":1,"i":37},{"n":"Mi","d":1,"i":38},{"n":"Re","d":1,"i":39},{"n":"Re","d":1,"i":40},{"n":"Do","d":2,"i":41}]},{"bpm":104,"events":[{"n":"Do","d":1,"i":0},{"n":"Re","d":1,"i":1},{"n":"Mi","d":1,"i":2},{"n":"Do","d":1,"i":3},{"n":"Do","d":1,"i":4},{"n":"Re","d":1,"i":5},{"n":"Mi","d":1,"i":6},{"n":"Do","d":1,"i":7},{"n":"Mi","d":1,"i":8},{"n":"Fa","d":1,"i":9},{"n":"Sol","d":2,"i":10},{"n":"Mi","d":1,"i":11},{"n":"Fa","d":1,"i":12},{"n":"Sol","d":2,"i":13},{"n":"Sol","d":0.5,"i":14},{"n":"La","d":0.5,"i":15},{"n":"Sol","d":0.5,"i":16},{"n":"Fa","d":0.5,"i":17},{"n":"Mi","d":1,"i":18},{"n":"Do","d":1,"i":19},{"n":"Sol","d":0.5,"i":20},{"n":"La","d":0.5,"i":21},{"n":"Sol","d":0.5,"i":22},{"n":"Fa","d":0.5,"i":23},{"n":"Mi","d":1,"i":24},{"n":"Do","d":1,"i":25},{"n":"Do","d":1,"i":26},{"n":"Sol","d":1,"i":27},{"n":"Do","d":2,"i":28},{"n":"Do","d":1,"i":29},{"n":"Sol","d":1,"i":30},{"n":"Do","d":2,"i":31}]},{"bpm":108,"events":[{"n":"Mi","d":1,"i":0},{"n":"Mi","d":1,"i":1},{"n":"Fa","d":1,"i":2},{"n":"Sol","d":1,"i":3},{"n":"Sol","d":1,"i":4},{"n":"Fa","d":1,"i":5},{"n":"Mi","d":1,"i":6},{"n":"Re","d":1,"i":7},{"n":"Do","d":1,"i":8},{"n":"Do","d":1,"i":9},{"n":"Re","d":1,"i":10},{"n":"Mi","d":1,"i":11},{"n":"Mi","d":1.5,"i":12},{"n":"Re","d":0.5,"i":13},{"n":"Re","d":2,"i":14},{"n":"Mi","d":1,"i":15},{"n":"Mi","d":1,"i":16},{"n":"Fa","d":1,"i":17},{"n":"Sol","d":1,"i":18},{"n":"Sol","d":1,"i":19},{"n":"Fa","d":1,"i":20},{"n":"Mi","d":1,"i":21},{"n":"Re","d":1,"i":22},{"n":"Do","d":1,"i":23},{"n":"Do","d":1,"i":24},{"n":"Re","d":1,"i":25},{"n":"Mi","d":1,"i":26},{"n":"Re","d":1,"i":27},{"n":"Do","d":1,"i":28},{"n":"Do","d":2,"i":29}]}]</script>
+<script src="/xylophone.js" defer></script>
 
 </body>
 </html>

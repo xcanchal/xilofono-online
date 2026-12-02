@@ -1,0 +1,15 @@
+---
+const {
+  backHref = "/canciones-para-xilofono/",
+  backLabel = "Todas las canciones",
+  skipHref = "#tocar",
+  skipLabel = "Saltar al xilófono"
+} = Astro.props;
+---
+
+<a class="skip" href={skipHref}>{skipLabel}</a>
+<header class="top wrap">
+  <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="brand"><a href="/">Xilófono Online</a></div>
+  <a class="back" href={backHref}>{backLabel}</a>
+</header>

@@ -1,0 +1,32 @@
+---
+import { OG_LOCALE_ALTERNATES, SITE, SITE_NAME } from "../data/site.js";
+
+const { title, description, path, ogType = "article" } = Astro.props;
+const url = `${SITE}${path}`;
+---
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<link rel="alternate" hreflang="es" href={url}>
+<link rel="alternate" hreflang="x-default" href={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={url}>
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:locale" content="es_ES">
+{OG_LOCALE_ALTERNATES.map((locale) => (
+  <meta property="og:locale:alternate" content={locale}>
+))}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo-pages.css">
+<script is:inline defer src="https://analytics.xaviercanchal.com/script.js" data-website-id="3ee3eb43-7a84-462c-9b62-c99e1e1ac517" data-domains="xilofono-online.com"></script>
+<script is:inline src="https://insightswall.com/widget.js" data-project="1b58c3b3-3720-4739-92da-d4e6d8ca837f"></script>
