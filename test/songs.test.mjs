@@ -89,6 +89,12 @@ test('Estrellita, Cumpleaños, el Himno, María y Martinillo conservan su melod�
     'Mi', 'Mi', 'Fa', 'Sol', 'Sol', 'Fa', 'Mi', 'Re',
     'Do', 'Do', 'Re', 'Mi', 'Mi', 'Re', 'Re',
     'Mi', 'Mi', 'Fa', 'Sol', 'Sol', 'Fa', 'Mi', 'Re',
+    'Do', 'Do', 'Re', 'Mi', 'Re', 'Do', 'Do',
+    'Re', 'Re', 'Mi', 'Do',
+    'Re', 'Mi', 'Fa', 'Mi', 'Do',
+    'Re', 'Mi', 'Fa', 'Mi', 'Re',
+    'Do', 'Re', 'Sol',
+    'Mi', 'Mi', 'Fa', 'Sol', 'Sol', 'Fa', 'Mi', 'Re',
     'Do', 'Do', 'Re', 'Mi', 'Re', 'Do', 'Do'
   ]);
   assert.deepEqual(noteNames(songBySlug('maria-tenia-un-corderito-xilofono').melody), [
@@ -140,6 +146,8 @@ test('cada canción conserva el contorno en semitonos reales, no en clases de al
     ],
     'himno-alegria-xilofono': [
       4, 4, 5, 7, 7, 5, 4, 2, 0, 0, 2, 4, 4, 2, 2,
+      4, 4, 5, 7, 7, 5, 4, 2, 0, 0, 2, 4, 2, 0, 0,
+      2, 2, 4, 0, 2, 4, 5, 4, 0, 2, 4, 5, 4, 2, 0, 2, 7,
       4, 4, 5, 7, 7, 5, 4, 2, 0, 0, 2, 4, 2, 0, 0
     ],
     'rema-tu-barca-xilofono': [
@@ -152,7 +160,13 @@ test('cada canción conserva el contorno en semitonos reales, no en clases de al
       4, 4, 4, 4, 4, 4, 4, 7, 0, 2, 4,
       5, 5, 5, 5, 5, 4, 4, 4, 7, 7, 5, 2, 0
     ],
-    'noche-de-paz-xilofono': [7, 9, 7, 4, 7, 9, 7, 4]
+    'noche-de-paz-xilofono': [
+      7, 9, 7, 4, 7, 9, 7, 4,
+      12, 12, 11, 12, 12, 7,
+      9, 9, 12, 11, 9, 7, 9, 7, 4,
+      9, 9, 12, 11, 9, 7, 9, 7, 4,
+      12, 7, 4, 7, 5, 2, 0
+    ]
   };
 
   for (const [slug, reference] of Object.entries(exact)) {
@@ -192,7 +206,7 @@ test('cada canción conserva el contorno en semitonos reales, no en clases de al
   assert.equal(intervals(arroz)[10], 1);
   assert.equal(intervals(arrozPlayed)[10], 2);
 
-  // La cucaracha: el estribillo que cabe, y el cierre que no cabe (Re6 = 14, Sib5 = 10).
+  // La cucaracha completa. El cierre real es Do' Re' Do' Sib La Sol Fa (12, 14, 12, 10…).
   const cucaracha = [
     0, 0, 0, 5, 9,
     0, 0, 0, 5, 9,
@@ -202,10 +216,19 @@ test('cada canción conserva el contorno en semitonos reales, no en clases de al
     12, 14, 12, 10, 9, 7, 5
   ];
   const cucarachaPlayed = pitches('la-cucaracha-xilofono');
-  assert.deepEqual(cucarachaPlayed, cucaracha.slice(0, cucarachaPlayed.length));
-  assert.ok(cucaracha.slice(cucarachaPlayed.length).some((pitch) => !ON_INSTRUMENT.has(pitch)));
+  assert.equal(cucarachaPlayed.length, cucaracha.length);
+  assert.deepEqual(cucarachaPlayed, cucaracha.map((pitch) => {
+    if (pitch === 14) return 12;
+    if (pitch === 10) return 11;
+    return pitch;
+  }));
   assert.equal(cucarachaPlayed[3] - cucarachaPlayed[2], 5);
   assert.deepEqual(cucarachaPlayed.slice(10, 17), [5, 5, 4, 4, 2, 2, 0]);
+  assert.deepEqual(cucarachaPlayed.slice(-7), [12, 12, 12, 11, 9, 7, 5]);
+  assert.equal(intervals(cucaracha).at(-6), 2);
+  assert.equal(intervals(cucarachaPlayed).at(-6), 0);
+  assert.equal(intervals(cucaracha).at(-3), -1);
+  assert.equal(intervals(cucarachaPlayed).at(-3), -2);
 
   // El patio de mi casa en Sol (Re5=2 … Do6=12), un tono más grave, sin plegar octavas.
   const patio = [
@@ -220,11 +243,16 @@ test('cada canción conserva el contorno en semitonos reales, no en clases de al
     2, 7, 7, 7, 9, 7,
     2, 7, 7, 7, 7, 9, 9, 9, 2, 4, 6, 7,
     11, 11, 7, 11, 11, 7,
+    9, 9, 11, 9, 7, 6, 7,
+    11, 11, 12, 11, 9, 7, 9,
+    9, 9, 6, 9, 9, 6,
     9, 9, 11, 9, 7, 6, 7
   ];
   const patioPlayed = pitches('el-patio-de-mi-casa-xilofono');
-  assert.deepEqual(patioPlayed, patio.map((pitch) => pitch - 2));
-  assert.deepEqual(intervals(patioPlayed), intervals(patio));
+  const patioShifted = patio.map((pitch) => pitch - 2);
+  assert.ok(patioShifted.includes(10));
+  assert.deepEqual(patioPlayed, patioShifted.map((pitch) => pitch === 10 ? 11 : pitch));
+  assert.notDeepEqual(intervals(patioPlayed), intervals(patio));
   for (const pitch of patioPlayed) assert.ok(ON_INSTRUMENT.has(pitch));
 
   // Cumpleaños feliz: el salto Do–Do' es una octava. Solo el Sib final pasa a Si.
@@ -239,6 +267,26 @@ test('cada canción conserva el contorno en semitonos reales, no en clases de al
   assert.equal(cumplePlayed[14] - cumplePlayed[13], 12);
   assert.equal(intervals(cumple).at(-4), -1);
   assert.equal(intervals(cumplePlayed).at(-4), -2);
+
+  // Noche de paz: el cierre cabe. La frase con Fa6 (17) y Mi6 (16) no se reescribe.
+  const noche = [
+    7, 9, 7, 4, 7, 9, 7, 4,
+    14, 14, 11, 12, 12, 7,
+    9, 9, 12, 11, 9, 7, 9, 7, 4,
+    9, 9, 12, 11, 9, 7, 9, 7, 4,
+    14, 14, 17, 14, 11, 12, 16, 12,
+    12, 7, 4, 7, 5, 2, 0
+  ];
+  const nochePlayed = pitches('noche-de-paz-xilofono');
+  const nocheKept = [
+    ...noche.slice(0, 8),
+    ...noche.slice(8, 14).map((pitch) => pitch === 14 ? 12 : pitch),
+    ...noche.slice(14, 32),
+    ...noche.slice(-7)
+  ];
+  assert.deepEqual(nochePlayed, nocheKept);
+  assert.ok(noche.slice(32, 40).includes(17) && noche.slice(32, 40).includes(16));
+  assert.equal(nochePlayed.includes(17) || nochePlayed.includes(16), false);
 });
 
 test('la portada toca las mismas notas que la página de cada canción', async () => {
@@ -274,12 +322,17 @@ test('las adaptaciones avisan cuando la melodía no entra literal en 8 láminas'
   assert.doesNotMatch(songBySlug('arroz-con-leche-xilofono').adaptation, /quinta/);
   assert.match(songBySlug('la-cucaracha-xilofono').adaptation, /sube una cuarta/);
   assert.match(songBySlug('la-cucaracha-xilofono').adaptation, /Si bemol/);
-  assert.doesNotMatch(songBySlug('la-cucaracha-xilofono').adaptation, /quinta|misma melodía/);
-  assert.match(songBySlug('el-patio-de-mi-casa-xilofono').adaptation, /cada salto/);
-  assert.doesNotMatch(songBySlug('el-patio-de-mi-casa-xilofono').adaptation, /bemol/);
-  assert.match(songBySlug('noche-de-paz-xilofono').adaptation, /dos primeras frases/);
-  assert.deepEqual(noteNames(songBySlug('noche-de-paz-xilofono').melody), [
+  assert.match(songBySlug('la-cucaracha-xilofono').adaptation, /Re por encima/);
+  assert.doesNotMatch(songBySlug('la-cucaracha-xilofono').adaptation, /quinta|no está/);
+  assert.match(songBySlug('el-patio-de-mi-casa-xilofono').adaptation, /Si bemol/);
+  assert.match(songBySlug('el-patio-de-mi-casa-xilofono').adaptation, /abecedario/);
+  assert.match(songBySlug('noche-de-paz-xilofono').adaptation, /cierre está completo/);
+  assert.match(songBySlug('noche-de-paz-xilofono').adaptation, /Fa y un Mi/);
+  assert.deepEqual(noteNames(songBySlug('noche-de-paz-xilofono').melody).slice(0, 8), [
     'Sol', 'La', 'Sol', 'Mi', 'Sol', 'La', 'Sol', 'Mi'
+  ]);
+  assert.deepEqual(noteNames(songBySlug('noche-de-paz-xilofono').melody).slice(-7), [
+    "Do'", 'Sol', 'Mi', 'Sol', 'Fa', 'Re', 'Do'
   ]);
   assert.deepEqual(noteNames(songBySlug('debajo-de-un-boton-xilofono').melody), [
     'Do', 'Re', 'Mi', 'Fa', 'Sol', 'Sol', 'Sol',
