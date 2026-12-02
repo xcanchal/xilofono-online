@@ -6,18 +6,19 @@ import { flattenMelody, noteNames, parseMelody } from '../src/data/melody.js';
 import { songRoutes, standardRoutes } from '../src/data/routes.js';
 import { songBySlug, songs } from '../src/data/songs.js';
 
-const SEMI = {
-  Do: 0, Re: 2, Mi: 4, Fa: 5, 'Fa#': 6, Sol: 7, La: 9, Sib: 10, Si: 11
-};
+// Semitonos desde el Do grave del xilófono (C5). Do' es el Do agudo, 12 semitonos más arriba.
+const SEMI = { Do: 0, Re: 2, Mi: 4, Fa: 5, Sol: 7, La: 9, Si: 11, "Do'": 12 };
+const ON_INSTRUMENT = new Set(Object.values(SEMI));
 
-function transpose(notes, semitones) {
-  const names = { 0: 'Do', 2: 'Re', 4: 'Mi', 5: 'Fa', 7: 'Sol', 9: 'La', 11: 'Si' };
-  return notes.map((note) => {
-    const value = (SEMI[note] + semitones + 120) % 12;
-    const name = names[value];
-    if (!name) throw new Error(`${note} no cae en una tecla blanca al transportar`);
-    return name;
+function pitches(slug) {
+  return noteNames(songBySlug(slug).melody).map((note) => {
+    assert.ok(Object.hasOwn(SEMI, note), note);
+    return SEMI[note];
   });
+}
+
+function intervals(values) {
+  return values.slice(1).map((value, index) => value - values[index]);
 }
 
 test('hay entre 12 y 15 canciones con url, orden y textos propios', () => {
@@ -108,44 +109,136 @@ test('Estrellita, Cumpleaños, el Himno, María y Martinillo conservan su melod�
   ]);
 });
 
-test('Arroz con leche, La cucaracha y El patio conservan los intervalos al transportar', () => {
+test('cada canción conserva el contorno en semitonos reales, no en clases de altura', () => {
+  assert.equal(SEMI["Do'"] - SEMI.Do, 12);
+
+  const exact = {
+    'estrellita-xilofono': [
+      0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 0,
+      7, 7, 5, 5, 4, 4, 2, 7, 7, 5, 5, 4, 4, 2,
+      0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 0
+    ],
+    'los-pollitos-dicen-xilofono': [
+      7, 4, 4, 5, 2, 2, 0, 2, 4, 5, 7, 7, 7,
+      7, 4, 4, 5, 2, 2, 0, 2, 4, 5, 7, 7, 7
+    ],
+    'maria-tenia-un-corderito-xilofono': [
+      4, 2, 0, 2, 4, 4, 4, 2, 2, 2, 4, 7, 7,
+      4, 2, 0, 2, 4, 4, 4, 4, 2, 2, 4, 2, 0
+    ],
+    'martinillo-xilofono': [
+      0, 2, 4, 0, 0, 2, 4, 0, 4, 5, 7, 4, 5, 7,
+      7, 9, 7, 5, 4, 0, 7, 9, 7, 5, 4, 0, 0, 7, 0, 0, 7, 0
+    ],
+    'debajo-de-un-boton-xilofono': [
+      0, 2, 4, 5, 7, 7, 7, 9, 11, 12, 9, 7, 7, 7,
+      5, 7, 9, 5, 4, 4, 4, 2, 4, 5, 2, 0, 0, 0
+    ],
+    'cucu-cantaba-la-rana-xilofono': [
+      7, 4, 7, 4, 0, 2, 4, 5, 7, 7, 4, 7, 4, 0, 2, 4, 2, 0,
+      7, 4, 7, 4, 0, 2, 4, 5, 7, 7, 4, 7, 4, 0, 2, 4, 2, 0
+    ],
+    'himno-alegria-xilofono': [
+      4, 4, 5, 7, 7, 5, 4, 2, 0, 0, 2, 4, 4, 2, 2,
+      4, 4, 5, 7, 7, 5, 4, 2, 0, 0, 2, 4, 2, 0, 0
+    ],
+    'rema-tu-barca-xilofono': [
+      0, 0, 0, 2, 4, 4, 2, 4, 5, 7, 12, 12, 12, 7, 7, 7,
+      4, 4, 4, 0, 0, 0, 7, 5, 4, 2, 0
+    ],
+    'jingle-bells-xilofono': [
+      4, 4, 4, 4, 4, 4, 4, 7, 0, 2, 4,
+      5, 5, 5, 5, 5, 4, 4, 4, 4, 2, 2, 4, 2, 7,
+      4, 4, 4, 4, 4, 4, 4, 7, 0, 2, 4,
+      5, 5, 5, 5, 5, 4, 4, 4, 7, 7, 5, 2, 0
+    ],
+    'noche-de-paz-xilofono': [7, 9, 7, 4, 7, 9, 7, 4]
+  };
+
+  for (const [slug, reference] of Object.entries(exact)) {
+    const actual = pitches(slug);
+    assert.deepEqual(actual, reference, slug);
+    assert.deepEqual(intervals(actual), intervals(reference), slug);
+    for (const pitch of actual) assert.ok(ON_INSTRUMENT.has(pitch), slug);
+  }
+
+  // Sol–Do de Jingle Bells baja una quinta (Sol5→Do5), no una octava.
+  const jingle = pitches('jingle-bells-xilofono');
+  assert.equal(jingle[8] - jingle[7], -7);
+  // El cucú baja una tercera menor.
+  assert.equal(pitches('cucu-cantaba-la-rana-xilofono')[1] - pitches('cucu-cantaba-la-rana-xilofono')[0], -3);
+  // Debajo de un botón sigue subiendo hasta el Do agudo.
+  const debajo = pitches('debajo-de-un-boton-xilofono');
+  assert.deepEqual(debajo.slice(7, 10), [9, 11, 12]);
+  // Martinillo cierra Do–Sol–Do con el Sol por encima de la tónica.
+  const martinillo = pitches('martinillo-xilofono');
+  assert.deepEqual(martinillo.slice(-3), [0, 7, 0]);
+
+  // Arroz con leche en Fa, una octava arriba (Do = C5). Sib = 10.
   const arroz = [
-    'Do', 'Fa', 'La', 'Fa', 'Fa',
-    'Do', 'Fa', 'Fa', 'La', 'Sol',
-    'La', 'Sib', 'La', 'Sol', 'Fa',
-    'Mi', 'Mi', 'Do', 'Do', 'Re', 'Mi', 'Mi', 'Fa',
-    'Do', 'Fa', 'La', 'La', 'Fa',
-    'Do', 'Fa', 'La', 'La', 'Sol',
-    'La', 'Sib', 'La', 'Sol', 'Fa',
-    'Mi', 'Mi', 'Do', 'Do', 'Re', 'Mi', 'Mi', 'Fa'
+    0, 5, 9, 5, 5,
+    0, 5, 5, 9, 7,
+    9, 10, 9, 7, 5,
+    4, 4, 0, 0, 2, 4, 4, 5,
+    0, 5, 9, 9, 5,
+    0, 5, 9, 9, 7,
+    9, 10, 9, 7, 5,
+    4, 4, 0, 0, 2, 4, 4, 5
   ];
-  assert.deepEqual(noteNames(songBySlug('arroz-con-leche-xilofono').melody), transpose(arroz, 7));
+  const arrozPlayed = pitches('arroz-con-leche-xilofono');
+  assert.deepEqual(arrozPlayed, arroz.map((pitch) => pitch === 10 ? 11 : pitch));
+  assert.equal(arrozPlayed[0], 0);
+  assert.equal(arrozPlayed[1] - arrozPlayed[0], 5);
+  assert.equal(intervals(arroz)[10], 1);
+  assert.equal(intervals(arrozPlayed)[10], 2);
 
+  // La cucaracha: el estribillo que cabe, y el cierre que no cabe (Re6 = 14, Sib5 = 10).
   const cucaracha = [
-    'Do', 'Do', 'Do', 'Fa', 'La',
-    'Do', 'Do', 'Do', 'Fa', 'La',
-    'Fa', 'Fa', 'Mi', 'Mi', 'Re', 'Re', 'Do',
-    'Do', 'Do', 'Do', 'Mi', 'Sol',
-    'Do', 'Do', 'Do', 'Mi', 'Sol',
-    'Do', 'Re', 'Do', 'Sib', 'La', 'Sol', 'Fa'
+    0, 0, 0, 5, 9,
+    0, 0, 0, 5, 9,
+    5, 5, 4, 4, 2, 2, 0,
+    0, 0, 0, 4, 7,
+    0, 0, 0, 4, 7,
+    12, 14, 12, 10, 9, 7, 5
   ];
-  assert.deepEqual(noteNames(songBySlug('la-cucaracha-xilofono').melody), transpose(cucaracha, 7));
+  const cucarachaPlayed = pitches('la-cucaracha-xilofono');
+  assert.deepEqual(cucarachaPlayed, cucaracha.slice(0, cucarachaPlayed.length));
+  assert.ok(cucaracha.slice(cucarachaPlayed.length).some((pitch) => !ON_INSTRUMENT.has(pitch)));
+  assert.equal(cucarachaPlayed[3] - cucarachaPlayed[2], 5);
+  assert.deepEqual(cucarachaPlayed.slice(10, 17), [5, 5, 4, 4, 2, 2, 0]);
 
+  // El patio de mi casa en Sol (Re5=2 … Do6=12), un tono más grave, sin plegar octavas.
   const patio = [
-    'Si', 'Sol', 'Si', 'Sol', 'Re',
-    'Re', 'Sol', 'Sol', 'Sol', 'Si', 'Sol', 'Sol',
-    'Re', 'Re', 'Mi', 'Fa#', 'Sol',
-    'Re', 'Sol', 'La', 'Sol',
-    'Si', 'Sol', 'Si', 'Sol', 'Re',
-    'Re', 'Sol', 'Sol', 'Sol', 'Si', 'Sol', 'Sol',
-    'Re', 'Re', 'Mi', 'Fa#', 'Sol',
-    'Re', 'Sol', 'La', 'Sol',
-    'Re', 'Sol', 'Sol', 'Sol', 'La', 'Sol',
-    'Re', 'Sol', 'Sol', 'Sol', 'Sol', 'La', 'La', 'La', 'Re', 'Mi', 'Fa#', 'Sol',
-    'Si', 'Si', 'Sol', 'Si', 'Si', 'Sol',
-    'La', 'La', 'Si', 'La', 'Sol', 'Fa#', 'Sol'
+    11, 7, 11, 7, 2,
+    2, 7, 7, 7, 11, 7, 7,
+    2, 2, 4, 6, 7,
+    2, 7, 9, 7,
+    11, 7, 11, 7, 2,
+    2, 7, 7, 7, 11, 7, 7,
+    2, 2, 4, 6, 7,
+    2, 7, 9, 7,
+    2, 7, 7, 7, 9, 7,
+    2, 7, 7, 7, 7, 9, 9, 9, 2, 4, 6, 7,
+    11, 11, 7, 11, 11, 7,
+    9, 9, 11, 9, 7, 6, 7
   ];
-  assert.deepEqual(noteNames(songBySlug('el-patio-de-mi-casa-xilofono').melody), transpose(patio, -2));
+  const patioPlayed = pitches('el-patio-de-mi-casa-xilofono');
+  assert.deepEqual(patioPlayed, patio.map((pitch) => pitch - 2));
+  assert.deepEqual(intervals(patioPlayed), intervals(patio));
+  for (const pitch of patioPlayed) assert.ok(ON_INSTRUMENT.has(pitch));
+
+  // Cumpleaños feliz: el salto Do–Do' es una octava. Solo el Sib final pasa a Si.
+  const cumple = [
+    0, 0, 2, 0, 5, 4,
+    0, 0, 2, 0, 7, 5,
+    0, 0, 12, 9, 5, 4, 2,
+    10, 10, 9, 5, 7, 5
+  ];
+  const cumplePlayed = pitches('cumpleanos-feliz-xilofono');
+  assert.deepEqual(cumplePlayed, cumple.map((pitch) => pitch === 10 ? 11 : pitch));
+  assert.equal(cumplePlayed[14] - cumplePlayed[13], 12);
+  assert.equal(intervals(cumple).at(-4), -1);
+  assert.equal(intervals(cumplePlayed).at(-4), -2);
 });
 
 test('la portada toca las mismas notas que la página de cada canción', async () => {
@@ -176,6 +269,14 @@ test('las adaptaciones avisan cuando la melodía no entra literal en 8 láminas'
   }
   assert.equal(songBySlug('estrellita-xilofono').adaptation, null);
   assert.match(songBySlug('cumpleanos-feliz-xilofono').adaptation, /Si bemol/);
+  assert.match(songBySlug('arroz-con-leche-xilofono').adaptation, /No es un transporte a Do mayor/);
+  assert.match(songBySlug('arroz-con-leche-xilofono').adaptation, /medio tono/);
+  assert.doesNotMatch(songBySlug('arroz-con-leche-xilofono').adaptation, /quinta/);
+  assert.match(songBySlug('la-cucaracha-xilofono').adaptation, /sube una cuarta/);
+  assert.match(songBySlug('la-cucaracha-xilofono').adaptation, /Si bemol/);
+  assert.doesNotMatch(songBySlug('la-cucaracha-xilofono').adaptation, /quinta|misma melodía/);
+  assert.match(songBySlug('el-patio-de-mi-casa-xilofono').adaptation, /cada salto/);
+  assert.doesNotMatch(songBySlug('el-patio-de-mi-casa-xilofono').adaptation, /bemol/);
   assert.match(songBySlug('noche-de-paz-xilofono').adaptation, /dos primeras frases/);
   assert.deepEqual(noteNames(songBySlug('noche-de-paz-xilofono').melody), [
     'Sol', 'La', 'Sol', 'Mi', 'Sol', 'La', 'Sol', 'Mi'

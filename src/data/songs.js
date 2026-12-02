@@ -155,26 +155,26 @@ export const songs = [
     title: "Arroz con leche",
     h1: "Arroz con leche en el xilófono",
     seoTitle: "Arroz con leche en xilófono: notas para tocar",
-    description: "Arroz con leche en el xilófono de 8 notas, transportada a Do mayor para tocarla sin bemoles. Dos estrofas con las mismas notas de la melodía tradicional.",
-    blurb: "La canción de corro, transportada a Do para que quepa sin Si bemol.",
+    description: "Arroz con leche en el xilófono: Do Fa La, con el salto hacia arriba. El Si bemol de «señorita» suena Si natural; el resto de los intervalos no cambia.",
+    blurb: "La canción de corro, en Fa y una octava más alta. Solo cambia el Si bemol.",
     teaches: "Tocar Arroz con leche en un xilófono diatónico de 8 notas",
     bpm: 96,
     melody: `
-      Sol Do Mi Do Do
-      Sol Do Do Mi Re
-      Mi Fa Mi Re Do
-      Si Si Sol Sol La Si Si Do/2
-      Sol Do Mi Mi Do
-      Sol Do Mi Mi Re
-      Mi Fa Mi Re Do
-      Si Si Sol Sol La Si Si Do/2
+      Do Fa La Fa Fa
+      Do Fa Fa La Sol
+      La Si La Sol Fa
+      Mi Mi Do Do Re Mi Mi Fa/2
+      Do Fa La La Fa
+      Do Fa La La Sol
+      La Si La Sol Fa
+      Mi Mi Do Do Re Mi Mi Fa/2
     `,
     how: [
-      "Son dos estrofas. Las dos comparten el giro Mi Fa Mi Re Do y el cierre que sube Si Si Sol Sol La Si Si Do.",
-      "La segunda estrofa cambia el principio: repite Mi (Sol Do Mi Mi) en vez del dibujo Sol Do Mi Do Do de la primera. Si una frase se traba, aísla solo ese giro."
+      "La primera fila sube: de Do a Fa y de Fa a La. Ese salto hacia arriba es «arroz con leche». La segunda fila también arranca en el Do grave.",
+      "En «señorita» la melodía de verdad sube medio tono, de La a Si bemol, y vuelve a La. Aquí ese Si bemol suena Si natural, un tono por encima de La. Las demás notas guardan su intervalo."
     ],
-    tip: "El grupo puede cantar y una persona toca. Cuando Mi Fa Mi Re Do salga claro, se turnan por estrofas. El pulso igual ayuda a ver cada nota; después se puede alargar el Do final.",
-    adaptation: "La versión más cantada en España está en Fa y usa un Si bemol. Aquí está transportada una quinta arriba, a Do mayor: los intervalos son los mismos y todas las notas caben en las 8 láminas.",
+    tip: "El grupo puede cantar y una persona toca. Cuando el salto Do–Fa–La salga hacia arriba, se turnan por estrofas. Conviene decir en voz alta que el Si de «señorita» es natural.",
+    adaptation: "Está en Fa, subida una octava para entrar entre el Do grave y el Do agudo. No es un transporte a Do mayor. El único intervalo distinto es el de «señorita»: La–Si bemol (medio tono) se toca La–Si natural (un tono), porque estas 8 láminas no tienen bemoles.",
     related: ["el-patio-de-mi-casa-xilofono", "debajo-de-un-boton-xilofono", "la-cucaracha-xilofono"]
   },
   {
@@ -232,7 +232,7 @@ export const songs = [
     title: "El patio de mi casa",
     h1: "El patio de mi casa en el xilófono",
     seoTitle: "El patio de mi casa en el xilófono",
-    description: "El patio de mi casa en xilófono de 8 notas: la estrofa y «agáchate», con los intervalos de la melodía tradicional y sin Si bemol.",
+    description: "El patio de mi casa en xilófono de 8 notas: la estrofa y «agáchate», un tono más grave que en Sol mayor y con los mismos intervalos.",
     blurb: "La estrofa del juego y la parte de agacharse. La tónica, en esta adaptación, es Fa.",
     teaches: "Tocar la estrofa de El patio de mi casa en un xilófono de 8 notas",
     bpm: 108,
@@ -255,7 +255,7 @@ export const songs = [
       "Después viene el juego: «agáchate», la fila larga de «vuélvete a agachar» y «los agachaditos». La última fila, «que si tú no me quieres», también cierra en Fa."
     ],
     tip: "El canto de verdad va con el gesto. Sentados también sirve: al llegar a «agáchate», el grupo se agacha y una persona sigue en el xilófono sin perder el pulso.",
-    adaptation: "La canción suele estar en Sol mayor, con Fa sostenido, y baja por debajo de la tónica. Aquí va un tono más abajo: el Fa sostenido pasa a ser Mi y todos los intervalos de la estrofa y de «agáchate» se mantienen. La parte del abecedario («H, I, J, K…») pide un Si bemol y no entra en este xilófono, así que no se ha cambiado por otra nota.",
+    adaptation: "La melodía habitual está en Sol mayor y lleva Fa sostenido. Aquí está un tono más grave, en la octava de este xilófono: el Fa sostenido pasa a ser Mi y cada salto de la estrofa y de «agáchate» mide lo mismo que en la canción. El abecedario («H, I, J, K…») no está en esta página.",
     related: ["arroz-con-leche-xilofono", "debajo-de-un-boton-xilofono", "la-cucaracha-xilofono"]
   },
   {
@@ -264,24 +264,23 @@ export const songs = [
     title: "La cucaracha",
     h1: "La cucaracha en el xilófono",
     seoTitle: "La cucaracha en xilófono: notas fáciles",
-    description: "Estribillo de La cucaracha en xilófono: Sol Sol Sol Do Mi y la bajada Do Si La Sol. Tradicional mexicana, transportada a Do mayor.",
-    blurb: "Tres golpes cortos y el salto. El estribillo que todo el mundo reconoce.",
+    description: "Estribillo de La cucaracha en el xilófono: Do Do Do Fa La y la bajada Fa Mi Re Do. El cierre queda fuera: pide un Re más agudo y un Si bemol.",
+    blurb: "Tres golpes cortos y un salto hacia arriba. La parte del estribillo que cabe en 8 láminas.",
     teaches: "Tocar el estribillo de La cucaracha en un xilófono de 8 notas",
     bpm: 120,
     melody: `
-      Sol/0.5 Sol/0.5 Sol/0.5 Do Mi -/0.5
-      Sol/0.5 Sol/0.5 Sol/0.5 Do Mi -/0.5
-      Do Do Si Si La La Sol/2
-      Sol/0.5 Sol/0.5 Sol/0.5 Si Re -/0.5
-      Sol/0.5 Sol/0.5 Sol/0.5 Si Re -/0.5
-      Sol La Sol Fa Mi Re Do/2
+      Do/0.5 Do/0.5 Do/0.5 Fa La -/0.5
+      Do/0.5 Do/0.5 Do/0.5 Fa La -/0.5
+      Fa Fa Mi Mi Re Re Do/2
+      Do/0.5 Do/0.5 Do/0.5 Mi Sol -/0.5
+      Do/0.5 Do/0.5 Do/0.5 Mi Sol -/0.5
     `,
     how: [
-      "El arranque son tres golpes cortos y dos más largos: Sol Sol Sol Do Mi. Ese es el «la cu-ca-ra-cha». El silencio de después forma parte del ritmo.",
-      "Luego se baja por grados, Do Si La Sol. La segunda parte salta a Si y Re antes de cerrar, paso a paso, en Do."
+      "El arranque son tres golpes cortos y dos más largos: Do Do Do Fa La. El salto de Do a Fa es hacia arriba. El silencio de después forma parte del ritmo.",
+      "«Ya no puede caminar» baja Fa Mi Re Do. Después, «porque le falta» sube otra vez: Do Do Do Mi Sol. El verso final no está en esta página."
     ],
     tip: "Los tres golpes cortos salen mejor con un solo dedo o una sola baqueta. Cambiar de mano a mitad del grupo es lo que suele romper el ritmo.",
-    adaptation: "El estribillo tradicional suele cantarse en Fa, con un Si bemol en el cierre. Esta versión está transportada una quinta arriba, a Do mayor: es la misma melodía y entra en un xilófono diatónico de 8 láminas.",
+    adaptation: "Aquí está solo la parte del estribillo que cabe en las 8 láminas, con sus intervalos. El salto inicial sube una cuarta, de Do a Fa, y la bajada es Fa Mi Re Do. El cierre no se ha reescrito con otras notas: sube a un Re por encima del Do agudo y, en Fa mayor, usa un Si bemol.",
     related: ["arroz-con-leche-xilofono", "jingle-bells-xilofono", "el-patio-de-mi-casa-xilofono"]
   },
   {

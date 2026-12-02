@@ -133,10 +133,15 @@
   NOTES.forEach(function (note, index) { keymap[note.key.toLowerCase()] = index; });
   document.addEventListener("keydown", function (event) {
     if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-    var tag = document.activeElement && document.activeElement.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A" || tag === "SUMMARY") return;
+    var el = document.activeElement;
+    var tag = el && el.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (el && el.isContentEditable)) return;
+    // Enter and Space belong to the focused control. Bars play themselves on those keys.
+    if (event.key === "Enter" || event.key === " ") return;
     var index = keymap[event.key.toLowerCase()];
-    if (index !== undefined) play(index);
+    if (index === undefined) return;
+    event.preventDefault();
+    play(index);
   });
 
   var toggleNames = document.getElementById("toggleNames");
