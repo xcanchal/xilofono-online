@@ -192,10 +192,16 @@ export const songs = [
       Do Do Re Mi Mi/1.5 Re/0.5 Re/2
       Mi Mi Fa Sol Sol Fa Mi Re
       Do Do Re Mi Re Do Do/2
+      Re Re Mi Do
+      Re Mi/1.5 Fa/0.5 Mi Do
+      Re Mi/1.5 Fa/0.5 Mi Re
+      Do Re Sol/2
+      Mi Mi Fa Sol Sol Fa Mi Re
+      Do Do Re Mi Re Do Do/2
     `,
     how: [
       "Casi no hay saltos: cada nota sube o baja a la de al lado. Aprende primero Mi Mi Fa Sol y la respuesta Sol Fa Mi Re.",
-      "En la segunda fila el tercer Mi dura un poco más y resuelve en Re. La última fila cierra Re Do Do, con el Do final más largo."
+      "La primera parte cierra Re Do Do. La segunda vuelve a abrir por Re y termina otra vez en Do, después del salto Do Re Sol."
     ],
     tip: "Antes de tocar, pregunta si la melodía sube o baja. Quien ya oye la dirección deja de mirar tanto los dedos. Sirve igual en xilófono y en metalófono de aula.",
     adaptation: null,
@@ -232,9 +238,9 @@ export const songs = [
     title: "El patio de mi casa",
     h1: "El patio de mi casa en el xilófono",
     seoTitle: "El patio de mi casa en el xilófono",
-    description: "El patio de mi casa en xilófono de 8 notas: la estrofa y «agáchate», un tono más grave que en Sol mayor y con los mismos intervalos.",
-    blurb: "La estrofa del juego y la parte de agacharse. La tónica, en esta adaptación, es Fa.",
-    teaches: "Tocar la estrofa de El patio de mi casa en un xilófono de 8 notas",
+    description: "El patio de mi casa en xilófono de 8 notas: estrofa, «agáchate» y abecedario, un tono más grave. El Do agudo de «H, I, J, K» suena Si.",
+    blurb: "Estrofa, agáchate y abecedario. La tónica, en esta adaptación, es Fa.",
+    teaches: "Tocar El patio de mi casa, con el abecedario, en un xilófono de 8 notas",
     bpm: 108,
     melody: `
       La Fa La Fa Do
@@ -249,13 +255,16 @@ export const songs = [
       Do Fa Fa Fa Fa Sol Sol Sol Do Re Mi Fa
       La La Fa La La Fa
       Sol Sol La Sol Fa Mi Fa
+      La La Si La Sol Fa Sol
+      Sol Sol Mi Sol Sol Mi
+      Sol Sol La Sol Fa Mi Fa
     `,
     how: [
       "La estrofa son las cuatro primeras filas y se toca dos veces: «el patio de mi casa», «es particular», «cuando llueve se moja» y «como los demás». En esta adaptación la tónica es Fa, así que la frase reposa en Fa.",
-      "Después viene el juego: «agáchate», la fila larga de «vuélvete a agachar» y «los agachaditos». La última fila, «que si tú no me quieres», también cierra en Fa."
+      "Después van «agáchate» y el abecedario. «H, I, J, K» sube de La a Si: ese Do agudo, bajado un tono, sería Si bemol y aquí suena Si natural. La última fila cierra en Fa."
     ],
     tip: "El canto de verdad va con el gesto. Sentados también sirve: al llegar a «agáchate», el grupo se agacha y una persona sigue en el xilófono sin perder el pulso.",
-    adaptation: "La melodía habitual está en Sol mayor y lleva Fa sostenido. Aquí está un tono más grave, en la octava de este xilófono: el Fa sostenido pasa a ser Mi y cada salto de la estrofa y de «agáchate» mide lo mismo que en la canción. El abecedario («H, I, J, K…») no está en esta página.",
+    adaptation: "La melodía habitual está en Sol mayor, con Fa sostenido, y aquí va un tono más grave: ese Fa sostenido pasa a ser Mi. Los saltos de la estrofa, de «agáchate» y del abecedario miden lo mismo. Solo el Do agudo de «H, I, J, K», que al bajar un tono sería Si bemol, suena Si natural.",
     related: ["arroz-con-leche-xilofono", "debajo-de-un-boton-xilofono", "la-cucaracha-xilofono"]
   },
   {
@@ -264,9 +273,9 @@ export const songs = [
     title: "La cucaracha",
     h1: "La cucaracha en el xilófono",
     seoTitle: "La cucaracha en xilófono: notas fáciles",
-    description: "Estribillo de La cucaracha en el xilófono: Do Do Do Fa La y la bajada Fa Mi Re Do. El cierre queda fuera: pide un Re más agudo y un Si bemol.",
-    blurb: "Tres golpes cortos y un salto hacia arriba. La parte del estribillo que cabe en 8 láminas.",
-    teaches: "Tocar el estribillo de La cucaracha en un xilófono de 8 notas",
+    description: "Estribillo completo de La cucaracha en el xilófono: Do Do Do Fa La, la bajada Fa Mi Re Do y el cierre hasta Fa. El Re agudo suena Do agudo.",
+    blurb: "El estribillo entero, cierre incluido. Dos notas del final se tocan en la lámina de al lado.",
+    teaches: "Tocar el estribillo completo de La cucaracha en un xilófono de 8 notas",
     bpm: 120,
     melody: `
       Do/0.5 Do/0.5 Do/0.5 Fa La -/0.5
@@ -274,13 +283,14 @@ export const songs = [
       Fa Fa Mi Mi Re Re Do/2
       Do/0.5 Do/0.5 Do/0.5 Mi Sol -/0.5
       Do/0.5 Do/0.5 Do/0.5 Mi Sol -/0.5
+      Do' Do' Do' Si La Sol Fa/2
     `,
     how: [
       "El arranque son tres golpes cortos y dos más largos: Do Do Do Fa La. El salto de Do a Fa es hacia arriba. El silencio de después forma parte del ritmo.",
-      "«Ya no puede caminar» baja Fa Mi Re Do. Después, «porque le falta» sube otra vez: Do Do Do Mi Sol. El verso final no está en esta página."
+      "«Ya no puede caminar» baja Fa Mi Re Do. El cierre sube al Do agudo y baja Si La Sol Fa. En la melodía ese giro es Do–Re–Do y el Si es bemol; aquí el Re suena Do agudo y el Si es natural."
     ],
     tip: "Los tres golpes cortos salen mejor con un solo dedo o una sola baqueta. Cambiar de mano a mitad del grupo es lo que suele romper el ritmo.",
-    adaptation: "Aquí está solo la parte del estribillo que cabe en las 8 láminas, con sus intervalos. El salto inicial sube una cuarta, de Do a Fa, y la bajada es Fa Mi Re Do. El cierre no se ha reescrito con otras notas: sube a un Re por encima del Do agudo y, en Fa mayor, usa un Si bemol.",
+    adaptation: "El estribillo está completo, una octava más alta, y el salto inicial sube una cuarta. En el cierre solo se acercan dos notas: el Re por encima del Do agudo se toca Do agudo, y el Si bemol se toca Si natural. El resto de los intervalos no cambia.",
     related: ["arroz-con-leche-xilofono", "jingle-bells-xilofono", "el-patio-de-mi-casa-xilofono"]
   },
   {
@@ -349,21 +359,30 @@ export const songs = [
     order: 14,
     title: "Noche de paz",
     h1: "Noche de paz en el xilófono",
-    seoTitle: "Noche de paz en xilófono: primeras notas",
-    description: "Las dos primeras frases de Noche de paz en xilófono: Sol La Sol, Mi largo. El villancico de Gruber, solo el comienzo que cabe en 8 láminas.",
-    blurb: "Solo el comienzo, que es lo que todo el mundo reconoce. El resto no cabe en 8 láminas.",
-    teaches: "Tocar el comienzo de Noche de paz en un xilófono de 8 notas",
+    seoTitle: "Noche de paz en xilófono: melodía y cierre",
+    description: "Noche de paz en el xilófono de 8 notas, con el cierre Do Sol Mi Sol Fa Re Do. Los dos Re del medio suenan Do agudo; una frase más aguda no entra.",
+    blurb: "El villancico de Gruber, con el cierre. Una frase que pasa de Do agudo no está.",
+    teaches: "Tocar Noche de paz en un xilófono de 8 notas, con el cierre",
     bpm: 72,
     melody: `
       Sol/1.5 La/0.5 Sol Mi/3
       Sol/1.5 La/0.5 Sol Mi/3
+      Do'/1.5 Do'/0.5 Si/3
+      Do'/1.5 Do'/0.5 Sol/3
+      La La Do'/0.5 Si/0.5 La
+      Sol/1.5 La/0.5 Sol Mi/3
+      La La Do'/0.5 Si/0.5 La
+      Sol/1.5 La/0.5 Sol Mi/3
+      Do'/1.5 Sol/0.5
+      Mi/1.5 Sol/0.5 Fa
+      Re Do/3
     `,
     how: [
-      "Sol, La, Sol, y Mi larga. La segunda frase es igual. Mientras Mi sigue iluminado, no se vuelve a golpear.",
-      "Con estas dos frases ya se reconoce el villancico. El resto pide notas más graves y un Fa por encima del Do agudo."
+      "Sol, La, Sol y Mi larga, dos veces. Mientras Mi sigue iluminado, no se vuelve a golpear. La frase siguiente, en la melodía, abre Re Re; esos Re suenan Do agudo y la línea baja a Sol.",
+      "Después se repite La La Do Si La. El cierre es Do agudo, Sol, Mi, Sol, Fa, Re, Do, con los intervalos de la canción. La frase de en medio que sube a Fa y Mi por encima del Do agudo no está."
     ],
-    tip: "En clase, el comienzo alcanza para escucharlo y cantarlo. Quien tenga un teclado o un xilófono con más notas puede seguir la partitura habitual a partir de la tercera frase, sin cambiar lo que ya salió aquí.",
-    adaptation: "Aquí están solo las dos primeras frases, en la octava de este xilófono (de Do grave a Do agudo). Las notas y el ritmo de ese comienzo son los de la melodía de Franz Xaver Gruber (1818). No se ha reescrito el resto con otras notas: baja por debajo del Do grave y sube hasta un Fa que estas 8 láminas no tienen.",
+    tip: "Conviene cantarla despacio: las notas largas son el silencio del villancico, no un hueco. El cierre se puede ensayar solo, desde Sol Mi.",
+    adaptation: "Es la melodía de Franz Xaver Gruber (1818), en la octava de este xilófono, y el cierre está completo. En la tercera frase, los dos Re que irían por encima del Do agudo suenan Do agudo. La frase siguiente sube a un Fa y un Mi aún más agudos y no se ha reescrito con otras notas.",
     related: ["jingle-bells-xilofono", "estrellita-xilofono", "cumpleanos-feliz-xilofono"]
   }
 ];
