@@ -1,0 +1,91 @@
+---
+import Meta from "../../components/Meta.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { NOTE_CLASS, noteNames } from "../../data/melody.js";
+import { SITE } from "../../data/site.js";
+import { songs, songsInOrder } from "../../data/songs.js";
+
+const ordered = songsInOrder();
+const description = "Canciones para xilófono listas para tocar: Estrellita, Cumpleaños feliz, Los pollitos dicen, La cucaracha y villancicos. Notas de colores en el xilófono online.";
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Xilófono online", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Canciones para xilófono", item: `${SITE}/canciones-para-xilofono/` }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      name: "Canciones para xilófono",
+      description,
+      url: `${SITE}/canciones-para-xilofono/`,
+      numberOfItems: ordered.length,
+      itemListElement: ordered.map((song, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: song.title,
+        url: `${SITE}/${song.slug}/`
+      }))
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <Meta
+      title={`Canciones para xilófono: ${ordered.length} melodías para tocar`}
+      description={description}
+      path="/canciones-para-xilofono/"
+      ogType="website"
+    />
+  </head>
+  <body>
+    <SiteHeader backHref="/#tocar" backLabel="Tocar el xilófono" skipHref="#lista" skipLabel="Saltar a las canciones" />
+    <main class="wrap">
+      <p class="crumbs"><a href="/">Xilófono online</a> / Canciones para xilófono</p>
+      <div class="hero">
+        <h1>Canciones para xilófono</h1>
+        <p>{ordered.length} melodías tradicionales para tocar en el <a href="/">xilófono online</a>. Cada una abre el instrumento, ilumina la lámina que toca y deja la nota escrita con su color y su número. Sirven en España y en Latinoamérica: en clase, a este instrumento de láminas a veces se le llama metalófono.</p>
+      </div>
+      <div class="cta-row">
+        <a class="button" href="/#tocar">Abrir el xilófono</a>
+        <a href="/canciones-faciles-para-xilofono/">Ver las notas para imprimir</a>
+      </div>
+      <div class="note-card">
+        <p>Los colores son siempre los mismos, de grave a agudo:</p>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          {Object.entries(NOTE_CLASS).map(([note, color]) => (
+            <span class:list={["chip", color]}>{note === "Do'" ? "Do agudo" : note}</span>
+          ))}
+        </div>
+      </div>
+
+      <section id="lista">
+        <h2>Melodías para tocar</h2>
+        <p>Entra en una canción, pulsa «Escuchar y seguir» y mira qué lámina se enciende. Después tócala tú. Si el grupo todavía no lee los nombres, deja los números a la vista.</p>
+        <div class="grid">
+          {ordered.map((song) => (
+            <a href={`/${song.slug}/`}>
+              {song.title}
+              <span>{song.blurb} Empieza: {noteNames(song.melody).slice(0, 6).join(" ")}.</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Cómo usarlas en casa o en clase</h2>
+        <p>Una vuelta con el dedo o con el ratón basta para oír la melodía. La segunda, sin pulsar «Escuchar», es para probarla. En un aula se puede proyectar el xilófono: una persona señala el número y el resto toca en su instrumento, de madera o de metal.</p>
+        <p>Las partituras de colores para imprimir siguen en <a href="/canciones-faciles-para-xilofono/">canciones fáciles para xilófono</a>, con el PDF. Si buscas un instrumento de 8 láminas para casa, la <a href="/mejores-xilofonos-para-ninos/">guía de xilófonos y metalófonos para niños</a> resume qué comprobar antes de comprar.</p>
+      </section>
+    </main>
+    <SiteFooter />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  </body>
+</html>
