@@ -28,8 +28,10 @@ test('hay entre 12 y 15 canciones con url, orden y textos propios', () => {
 
   for (const song of songs) {
     assert.match(song.slug, /^[a-z0-9-]+$/);
-    assert.ok(song.seoTitle.length <= 60, song.seoTitle);
-    assert.ok(song.description.length >= 110 && song.description.length <= 170, `${song.slug}: ${song.description.length}`);
+    assert.ok(song.seoTitle.length <= 55, song.seoTitle);
+    assert.ok(song.description.length >= 110 && song.description.length <= 150, `${song.slug}: ${song.description.length}`);
+    const visible = [song.title, song.h1, song.seoTitle, song.description, song.blurb, song.teaches, song.tip, song.adaptation || "", ...song.how].join("\n");
+    assert.equal(/[—–]/.test(visible), false, song.slug);
     assert.equal(song.h1.includes('xilófono') || song.h1.includes('Xilófono'), true);
     assert.ok(song.how.length >= 2);
     assert.ok(song.tip.length > 40);
