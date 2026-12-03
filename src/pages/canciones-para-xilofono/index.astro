@@ -7,7 +7,7 @@ import { SITE } from "../../data/site.js";
 import { songs, songsInOrder } from "../../data/songs.js";
 
 const ordered = songsInOrder();
-const description = "Canciones para xilófono con notas de colores: Estrellita, Cumpleaños feliz, Los pollitos dicen y La cucaracha. Tócalas gratis, nota a nota.";
+const description = `Canciones para xilófono: ${ordered.length} melodías para tocar, como Estrellita, Cumpleaños feliz y Los pollitos dicen. En clase también se llama metalófono.`;
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -39,7 +39,7 @@ const schema = {
 <html lang="es">
   <head>
     <Meta
-      title={`Canciones para xilófono: ${ordered.length} melodías gratis`}
+      title={`Canciones para xilófono: ${ordered.length} melodías para tocar`}
       description={description}
       path="/canciones-para-xilofono/"
       ogType="website"
